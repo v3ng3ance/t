@@ -4,79 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Test telefon · Team Mobile</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css?v=2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-:root{--bg:#0d1117;--card:#161b22;--line:#2a313c;--txt:#e6edf3;--mut:#8b949e;--acc:#2ea043;--bad:#f85149;--warn:#d29922;--blue:#388bfd}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:640px;margin:0 auto;padding:16px}
-header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
-header .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#2ea043,#388bfd);display:grid;place-items:center;font-weight:800}
-header h1{font-size:18px;margin:0}header small{color:var(--mut);display:block;font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.mut{color:var(--mut);font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,.btn{appearance:none;border:1px solid var(--line);background:#21262d;color:var(--txt);border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button:active{transform:scale(.97)}
-.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.dng{background:#3d1d20;border-color:#6e2a2d;color:#ffb3ae}
-.blu{background:#1b2c4a;border-color:#2c4f86;color:#b6d3ff}
-.big{width:100%;padding:15px;font-size:16px}
-input,select,textarea{width:100%;background:#0d1117;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit}
-input.mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;font-size:17px}
-label.l{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
-.kv b{color:var(--mut);font-weight:500}
-.tests{display:grid;gap:8px}
-.t{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0f141a;cursor:pointer}
-.t .ic{font-size:22px;width:30px;text-align:center}
-.t .nm{flex:1}.t .nm div{font-weight:600}.t .nm small{color:var(--mut);font-size:12px}
-.pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:#21262d;color:var(--mut);white-space:nowrap}
-.pill.pass{background:#12361d;color:#56d364}.pill.fail{background:#4a1a1c;color:#ff8b84}.pill.skip{background:#3a2d0f;color:#e3b341}
-.bar{height:8px;background:#21262d;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.ok{color:#56d364}.no{color:#ff8b84}.wr{color:#e3b341}
-#stage{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
-#stage.on{display:flex}
-#stage .sh{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line)}
-#stage .sh b{flex:1;font-size:16px}
-#stage .sh button{padding:8px 12px}
-#stage .sb{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-#stage .sf{padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px}
-#stage .sf button{flex:1;padding:14px}
-#stage.bare .sh,#stage.bare .sf{display:none}#stage.bare .sb{padding:0}
-.center{text-align:center}
-.huge{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
-video{width:100%;max-height:52vh;background:#000;border-radius:12px;object-fit:cover}
-.grid{position:absolute;inset:0;display:grid;touch-action:none;user-select:none;-webkit-user-select:none}
-.grid div{border:1px solid #1d2430;background:#0d1117}
-.grid div.on{background:#2ea043;border-color:#2ea043}
-.float{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(13,17,23,.92);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:center;pointer-events:none}
-.float button{pointer-events:auto;margin-top:8px}
-.dot{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid var(--blue);background:rgba(56,139,253,.2);pointer-events:none;display:grid;place-items:center;font-weight:800}
-.level{width:190px;height:190px;border-radius:50%;border:2px solid var(--line);margin:0 auto;position:relative;background:radial-gradient(circle,#161b22 0 30%,#0d1117 31%)}
-.level i{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--acc);left:78px;top:78px;transition:left .08s,top .08s}
-.chk{display:grid;gap:6px}
-.chk .it{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
-.chk .it span{flex:1;font-size:14px}
-.chk .it button{padding:7px 10px;font-size:13px}
-.chk .it button.sel-ok{background:var(--acc);border-color:var(--acc);color:#fff}
-.chk .it button.sel-no{background:var(--bad);border-color:var(--bad);color:#fff}
-.qr{background:#fff;padding:10px;border-radius:12px;display:inline-block;margin:6px auto}
-.hint{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:rgba(255,255,255,.75);font-weight:600;text-shadow:0 1px 4px #000;transition:opacity .6s;pointer-events:none;mix-blend-mode:difference}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#21262d;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.on{opacity:1}
-.score{display:flex;gap:10px;text-align:center}.score div{flex:1;background:#0f141a;border:1px solid var(--line);border-radius:12px;padding:10px}.score b{font-size:22px;display:block}
-pre{white-space:pre-wrap;font-size:12px;background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto}
-</style>
 </head>
 <body>
 <div class="wrap" id="app">
   <header>
-    <div class="logo">TM</div>
-    <div><h1>Test telefon</h1><small id="sub">Diagnoză rapidă din browser</small></div>
+    <div class="logo" title="Atinge de 5 ori pentru modul tehnician">TM</div>
+    <div><h1>Test telefon</h1><small id="sub">Diagnoză completă din browser</small></div>
+    <span class="mode" id="modeTag">CLIENT</span>
   </header>
 
   <div class="card" id="deskCard" style="display:none">
@@ -91,8 +33,14 @@ pre{white-space:pre-wrap;font-size:12px;background:#0d1117;border:1px solid var(
   </div>
 
   <div class="card">
+    <h2>🛡 Autenticitate</h2>
+    <div id="authBox" class="mut">Analizez…</div>
+    <p class="mut" style="font-size:12px;margin:8px 0 0">Comparare între modelul declarat, GPU, RAM, nuclee, rezoluție, stocare și lista oficială Google Play. Rulează și testul <b>Performanță</b> pentru o analiză completă.</p>
+  </div>
+
+  <div class="card">
     <h2>🔢 IMEI</h2>
-    <p class="mut" style="margin:0 0 6px">Formează <b>*#06#</b> pe telefon și introdu IMEI-ul afișat. Browserul nu are acces direct la IMEI.</p>
+    <p class="mut" style="margin:0 0 6px">Formează <b>*#06#</b> și introdu IMEI-ul afișat. Browserul nu are acces direct la IMEI.</p>
     <label class="l">IMEI 1</label>
     <input class="mono" id="imei1" inputmode="numeric" maxlength="17" placeholder="15 cifre" autocomplete="off">
     <div id="imei1Info" class="mut" style="margin-top:6px"></div>
@@ -102,14 +50,16 @@ pre{white-space:pre-wrap;font-size:12px;background:#0d1117;border:1px solid var(
     <div id="imeiChecks" style="display:none;margin-top:10px">
       <div class="row" id="imeiLinks"></div>
       <div id="imeiApiOut" class="mut" style="margin-top:8px"></div>
-      <label class="l">Rezultat verificare blacklist</label>
-      <select id="imeiStatus">
-        <option value="">— neverificat —</option>
-        <option value="curat">✅ Curat (nu e raportat)</option>
-        <option value="blocat">⛔ Blocat / raportat furat</option>
-        <option value="icloud">🔒 Blocat iCloud / FRP</option>
-        <option value="neclar">❓ Neclar</option>
-      </select>
+      <div class="tech-only">
+        <label class="l">Rezultat verificare blacklist</label>
+        <select id="imeiStatus">
+          <option value="">— neverificat —</option>
+          <option value="curat">✅ Curat (nu e raportat)</option>
+          <option value="blocat">⛔ Blocat / raportat furat</option>
+          <option value="icloud">🔒 Blocat iCloud / FRP</option>
+          <option value="neclar">❓ Neclar</option>
+        </select>
+      </div>
     </div>
   </div>
 
@@ -117,22 +67,44 @@ pre{white-space:pre-wrap;font-size:12px;background:#0d1117;border:1px solid var(
     <h2>🧪 Teste <span class="mut" id="progTxt" style="margin-left:auto;font-weight:500"></span></h2>
     <div class="bar" style="margin-bottom:12px"><i id="progBar"></i></div>
     <button class="pri big" id="runAll">▶ Pornește toate testele</button>
-    <div class="tests" id="tests" style="margin-top:12px"></div>
+    <p class="mut" style="font-size:12px;margin:8px 0 0">Testele marcate „opțional” (stres termic, biometrie, Bluetooth) nu rulează automat. Pornește-le din listă.</p>
+    <div class="tests" id="tests" style="margin-top:6px"></div>
   </div>
 
   <div class="card" id="reportCard">
     <h2>📋 Raport</h2>
     <div class="score" id="score"></div>
+    <div class="gradebox" id="gradeBox"></div>
+
+    <div class="tech-only" style="margin-top:12px">
+      <label class="l">Stare estetică</label>
+      <select id="cosmetic">
+        <option value="">— neevaluat —</option>
+        <option value="impecabil">Impecabil</option>
+        <option value="fine">Zgârieturi fine</option>
+        <option value="vizibil">Uzură vizibilă</option>
+        <option value="deteriorat">Deteriorat (fisuri, lovituri)</option>
+      </select>
+      <label class="l">Preț de piață în stare perfectă (lei)</label>
+      <input id="marketPrice" inputmode="decimal" placeholder="ex: 1800">
+      <div id="priceOut" style="margin-top:8px"></div>
+    </div>
+
     <label class="l">Observații</label>
     <textarea id="notes" rows="2" placeholder="ex: zgârieturi pe carcasă, ecran înlocuit…"></textarea>
     <div class="row" style="margin-top:10px">
-      <button class="pri" id="btnQr">▦ QR raport</button>
+      <button class="pri" id="btnPdf">🖨 PDF / Tipărire</button>
+      <button id="btnQr">▦ QR</button>
       <button id="btnCopy">📄 Copiază</button>
       <button id="btnShare">📤 Trimite</button>
       <button id="btnJson">⬇ JSON</button>
-      <button id="btnSend" class="blu" style="display:none">☁ Trimite la service</button>
+      <button id="btnSend" class="blu" style="display:none">☁ Salvează pe server</button>
     </div>
     <div id="qrOut" class="center" style="margin-top:10px"></div>
+    <div class="tech-only" style="margin-top:12px">
+      <div class="row"><button class="blu" id="btnHist">🕘 Istoric IMEI</button><button id="btnExitTech">Ieși din modul tehnician</button></div>
+      <div id="histOut" style="margin-top:8px"></div>
+    </div>
     <div class="row" style="margin-top:12px"><button class="dng" id="btnReset">↺ Resetează tot</button></div>
   </div>
   <p class="mut center" style="font-size:11px">Testele rulează local în browser. Nimic nu e trimis nicăieri fără acordul tău.</p>
@@ -140,441 +112,10 @@ pre{white-space:pre-wrap;font-size:12px;background:#0d1117;border:1px solid var(
 
 <div id="stage"><div class="sh"><b id="stTitle"></b><button id="stSkip">Sari ⏭</button><button id="stStop">✕</button></div><div class="sb" id="stBody"></div><div class="sf" id="stFoot"></div></div>
 <div class="toast" id="toast"></div>
+<div id="printArea"></div>
 
-<script>
-/* ================= CONFIG =================
-   imeiApi: endpoint propriu (ex. proxy PHP pe hosting) -> GET ?imei=XXXX, răspuns JSON afișat
-   reportEndpoint: URL unde se face POST cu raportul JSON (pentru aplicația de vânzări)
-   Parametri URL: ?id=1234 (nr. fișă) – apare în raport */
-const CONFIG = {
-  shop: 'Team Mobile',
-  imeiApi: '',
-  reportEndpoint: ''
-};
-const VERSION = 'PT1';
-
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const params = new URLSearchParams(location.search);
-const ticket = params.get('id') || '';
-const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),1800); };
-const sleep = ms => new Promise(r=>setTimeout(r,ms));
-const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-
-let state = { results:{}, imei1:'', imei2:'', imeiStatus:'', notes:'', device:{} };
-const KEY = 'phonetest_' + (ticket||'x');
-try { const s = JSON.parse(localStorage.getItem(KEY)||'null'); if (s) state = Object.assign(state, s); } catch(e){}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
-
-if (ticket) $('#sub').textContent = 'Fișa #' + ticket + ' · ' + CONFIG.shop;
-
-/* ================= DEVICE INFO ================= */
-async function deviceInfo(){
-  const d = {};
-  const ua = navigator.userAgent;
-  d.os = isIOS ? 'iOS ' + ((ua.match(/OS (\d+[_\d]*)/)||[])[1]||'').replace(/_/g,'.') :
-         /Android/.test(ua) ? 'Android ' + ((ua.match(/Android ([\d.]+)/)||[])[1]||'') : (navigator.platform||'?');
-  d.model = isIOS ? (/iPad/.test(ua)?'iPad':'iPhone') + ' (modelul exact nu e expus de iOS)' : '';
-  if (!isIOS) { const m = ua.match(/Android [\d.]+; ([^;)]+)/); if (m && m[1] !== 'K') d.model = m[1].trim(); }
-  try {
-    if (navigator.userAgentData?.getHighEntropyValues) {
-      const h = await navigator.userAgentData.getHighEntropyValues(['model','platformVersion']);
-      if (h.model) d.model = h.model;
-      if (h.platformVersion && /Android/.test(d.os)) d.os = 'Android ' + h.platformVersion.split('.')[0];
-    }
-  } catch(e){}
-  d.browser = /CriOS|Chrome/.test(ua) ? 'Chrome' : /FxiOS|Firefox/.test(ua) ? 'Firefox' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Safari/.test(ua) ? 'Safari' : '?';
-  if (/SamsungBrowser/.test(ua)) d.browser = 'Samsung Internet';
-  const dpr = window.devicePixelRatio||1;
-  d.screen = Math.round(screen.width*dpr) + '×' + Math.round(screen.height*dpr) + ' px (dpr ' + dpr + ')';
-  d.cpu = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' nuclee' : '';
-  d.ram = navigator.deviceMemory ? '≥ ' + navigator.deviceMemory + ' GB (aprox.)' : '';
-  d.touch = navigator.maxTouchPoints ? navigator.maxTouchPoints + ' puncte' : 'fără touch';
-  const c = navigator.connection; d.net = c ? (c.type||'') + ' ' + (c.effectiveType||'') : (navigator.onLine?'online':'offline');
-  try { if (navigator.getBattery) { const b = await navigator.getBattery(); d.battery = Math.round(b.level*100) + '%' + (b.charging?' (se încarcă)':''); } } catch(e){}
-  state.device = d; save();
-  const L = {model:'Model',os:'Sistem',browser:'Browser',screen:'Ecran',cpu:'Procesor',ram:'RAM',touch:'Touch',net:'Rețea',battery:'Baterie'};
-  $('#devInfo').innerHTML = Object.keys(L).filter(k=>d[k]).map(k=>`<b>${L[k]}</b><span>${esc(d[k])}</span>`).join('');
-}
-
-/* ================= IMEI ================= */
-function luhn(n){ let s=0; for (let i=0;i<n.length;i++){ let d=+n[n.length-1-i]; if(i%2){d*=2;if(d>9)d-=9;} s+=d;} return s%10===0; }
-function imeiCheck(v){
-  const n = v.replace(/\D/g,'');
-  if (!n) return {ok:null, html:''};
-  if (n.length !== 15) return {ok:false, html:`<span class="wr">${n.length}/15 cifre</span>`};
-  const ok = luhn(n);
-  return {ok, n, html: ok
-    ? `<span class="ok">✓ IMEI valid (cifra de control corectă)</span><br>TAC <b>${n.slice(0,8)}</b> · serie ${n.slice(8,14)} · control ${n[14]}`
-    : `<span class="no">✗ Cifra de control greșită — IMEI introdus greșit sau modificat</span>`};
-}
-function copy(t){ (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Copiat: '+t)).catch(()=>{ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');toast('Copiat');}catch(e){} a.remove(); }); }
-async function onImei(){
-  const r1 = imeiCheck($('#imei1').value), r2 = imeiCheck($('#imei2').value);
-  $('#imei1Info').innerHTML = r1.html; $('#imei2Info').innerHTML = r2.html;
-  state.imei1 = $('#imei1').value.replace(/\D/g,''); state.imei2 = $('#imei2').value.replace(/\D/g,''); save();
-  const box = $('#imeiChecks');
-  if (r1.ok) {
-    box.style.display = '';
-    const im = r1.n;
-    const links = [
-      ['🛡 Blacklist GSMA (Swappa, gratuit)', 'https://swappa.com/imei'],
-      ['🔎 imei.info', 'https://www.imei.info/?imei=' + im],
-    ];
-    if (isIOS || /apple|iphone/i.test(state.device.model||'')) links.push(['🍎 Apple – acoperire', 'https://checkcoverage.apple.com/']);
-    $('#imeiLinks').innerHTML = links.map(([t,u])=>`<button data-u="${u}">${t}</button>`).join('');
-    $('#imeiLinks').querySelectorAll('button').forEach(b=>b.onclick=()=>{ copy(im); window.open(b.dataset.u,'_blank','noopener'); });
-    if (CONFIG.imeiApi && box.dataset.last !== im) {
-      box.dataset.last = im; $('#imeiApiOut').textContent = 'Verific…';
-      try {
-        const j = await (await fetch(CONFIG.imeiApi + (CONFIG.imeiApi.includes('?')?'&':'?') + 'imei=' + im)).json();
-        state.imeiApi = j; save();
-        $('#imeiApiOut').innerHTML = '<div class="kv">' + Object.entries(j).map(([k,v])=>`<b>${esc(k)}</b><span>${esc(typeof v==='object'?JSON.stringify(v):v)}</span>`).join('') + '</div>';
-      } catch(e){ $('#imeiApiOut').innerHTML = '<span class="wr">Serviciul IMEI nu a răspuns</span>'; }
-    }
-  } else box.style.display = 'none';
-  renderReport();
-}
-
-/* ================= STAGE (ecran test) ================= */
-let cur = null, stopAll = false;
-function openStage(test, bare){
-  $('#stTitle').textContent = test.icon + ' ' + test.name;
-  $('#stBody').innerHTML = ''; $('#stFoot').innerHTML = '';
-  $('#stage').className = 'on' + (bare?' bare':'');
-  document.body.style.overflow = 'hidden';
-}
-function closeStage(){ $('#stage').className = ''; document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen?.().catch(()=>{}); }
-function foot(btns){ const f=$('#stFoot'); f.innerHTML=''; btns.forEach(([t,cls,fn])=>{ const b=document.createElement('button'); b.textContent=t; if(cls)b.className=cls; b.onclick=fn; f.appendChild(b); }); }
-function body(html){ $('#stBody').innerHTML = html; return $('#stBody'); }
-function goFull(){ try{ document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{}); }catch(e){} }
-
-function runTest(t){
-  return new Promise(res=>{
-    const ctx = { cleanups:[], ended:false };
-    ctx.on = f => ctx.cleanups.push(f);
-    ctx.done = (s, note='', extra) => {
-      if (ctx.ended) return; ctx.ended = true;
-      ctx.cleanups.forEach(f=>{ try{f()}catch(e){} });
-      closeStage(); cur = null; res(s ? Object.assign({s, note}, extra||{}) : null);
-    };
-    cur = ctx;
-    openStage(t, t.bare);
-    try { t.run(ctx); } catch(e){ ctx.done('fail','eroare: '+e.message); }
-  });
-}
-$('#stSkip').onclick = ()=> cur && cur.done('skip','sărit');
-$('#stStop').onclick = ()=> { stopAll = true; cur && cur.done(null); };
-const passFail = (ctx, okTxt='✓ Funcționează', noTxt='✗ Defect', note=()=> '') => foot([[noTxt,'dng',()=>ctx.done('fail',note())],[okTxt,'pri',()=>ctx.done('pass',note())]]);
-
-/* diagnoză când microfonul/camera sunt refuzate */
-async function micDiag(e, kind='microphone'){
-  const nm = kind==='microphone' ? 'microfonul' : 'camera';
-  let why = '';
-  try { if (document.featurePolicy && !document.featurePolicy.allowsFeature(kind))
-    why = `Serverul blochează ${nm} prin headerul <b>Permissions-Policy</b> (${kind}=()). Trebuie modificat pe hosting (.htaccess / plugin de securitate).`; } catch(x){}
-  if (!why && window.top !== window.self) why = `Pagina e deschisă într-un iframe fără <code>allow="${kind}"</code>. Deschide linkul direct.`;
-  if (!why) { try { const p = await navigator.permissions.query({name:kind});
-    if (p.state==='denied') why = `Permisiunea pentru ${nm} a fost refuzată anterior pentru acest site. Apasă pe 🔒 lângă adresă › Permisiuni › ${kind==='microphone'?'Microfon':'Cameră'} › Permite, apoi reîncarcă.`; } catch(x){} }
-  if (!why && /FBAN|FBAV|Instagram|WhatsApp|Messenger|; wv\)/.test(navigator.userAgent)) why = 'Linkul e deschis în browserul intern al unei aplicații (WhatsApp/Facebook). Deschide-l în Chrome sau Safari.';
-  if (!why && e.name==='NotAllowedError') why = `Acces la ${nm} refuzat de browser sau de sistem. Verifică: Setări telefon › Aplicații › Chrome › Permisiuni › ${kind==='microphone'?'Microfon':'Cameră'} = Permis. Pe iPhone: Setări › Safari › ${kind==='microphone'?'Microfon':'Cameră'} = Permite.`;
-  if (!why && e.name==='NotReadableError') why = `${nm[0].toUpperCase()+nm.slice(1)} e ocupat de altă aplicație (apel, înregistrare). Închide-o și reîncearcă.`;
-  if (!why && e.name==='NotFoundError') why = `Nu a fost găsit niciun dispozitiv (${nm} posibil defect hardware).`;
-  return `<span class="no">✗ ${esc(e.name)}</span><br><span class="mut" style="font-size:13px">${why||esc(e.message)}</span>`;
-}
-
-/* ================= TESTE ================= */
-const TESTS = [
-{ id:'ecran', icon:'🖥', name:'Ecran – pixeli & culori', desc:'Culori pe tot ecranul: pixeli morți, pete, burn-in', bare:true,
-  run(ctx){
-    goFull();
-    const cols = ['#ff0000','#00ff00','#0000ff','#ffffff','#000000','#808080','linear-gradient(90deg,#000,#fff)','linear-gradient(180deg,#f00,#0f0,#00f)'];
-    let i = 0;
-    const b = body('<div id="col" style="position:absolute;inset:0"></div><div class="hint" id="hnt">Atinge ecranul pentru culoarea următoare · caută puncte, pete, umbre</div>');
-    const el = $('#col');
-    const show = () => el.style.background = cols[i];
-    show(); setTimeout(()=>{ const h=$('#hnt'); if(h) h.style.opacity=0; }, 2500);
-    el.onclick = () => {
-      i++;
-      if (i < cols.length) return show();
-      $('#stage').className = 'on';
-      body('<div class="center"><div class="huge">🖥</div><p>Ai observat pixeli morți, pete, linii, burn-in sau zone decolorate?</p></div>');
-      foot([['Da, are defecte','dng',()=>ctx.done('fail','defecte vizuale')],['Nu, e curat','pri',()=>ctx.done('pass','')],['↺ Repetă','',()=>{ $('#stage').className='on bare'; i=0; body('<div id="col" style="position:absolute;inset:0"></div>'); TESTS[0].run(ctx); }]]);
-    };
-  }},
-{ id:'touch', icon:'👆', name:'Touchscreen', desc:'Trage degetul peste toate pătratele', bare:true,
-  run(ctx){
-    goFull();
-    const b = body('<div class="grid" id="g"></div><div class="float" id="fl"><b id="pc">0%</b><div class="mut">Acoperă toate pătratele</div><button class="dng" id="giveup">Renunț</button></div>');
-    const g = $('#g');
-    setTimeout(()=>{
-      const W = innerWidth, H = innerHeight, sz = 42;
-      const C = Math.max(6, Math.round(W/sz)), R = Math.max(10, Math.round(H/sz));
-      g.style.gridTemplateColumns = `repeat(${C},1fr)`; g.style.gridTemplateRows = `repeat(${R},1fr)`;
-      g.innerHTML = '<div></div>'.repeat(C*R);
-      const cells = [...g.children];
-      const fr = $('#fl').getBoundingClientRect();
-      let total = 0, done = 0;
-      cells.forEach(c=>{ const r=c.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2;
-        if (cx>fr.left&&cx<fr.right&&cy>fr.top&&cy<fr.bottom){ c.dataset.x=1; c.style.visibility='hidden'; } else total++; });
-      const mark = (x,y) => { const c = document.elementFromPoint(x,y); if (c && c.parentNode===g && !c.classList.contains('on') && !c.dataset.x){ c.classList.add('on'); done++; $('#pc').textContent = Math.floor(done/total*100)+'%'; if (done>=total){ if(navigator.vibrate) navigator.vibrate(80); setTimeout(()=>ctx.done('pass','100% acoperit'),250);} } };
-      const last = {};
-      const move = e => { e.preventDefault(); const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-        (pts.length?pts:[e]).forEach(p=>{ const l = last[e.pointerId];
-          if (l){ const dx=p.clientX-l[0], dy=p.clientY-l[1], n=Math.ceil(Math.hypot(dx,dy)/10); for(let k=1;k<=n;k++) mark(l[0]+dx*k/n, l[1]+dy*k/n); } else mark(p.clientX,p.clientY);
-          last[e.pointerId]=[p.clientX,p.clientY]; }); };
-      g.addEventListener('pointerdown', e=>{ last[e.pointerId]=null; move(e); });
-      g.addEventListener('pointermove', e=>{ if (e.pointerType!=='mouse' || e.buttons) move(e); });
-      const up = e => delete last[e.pointerId];
-      g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
-      $('#giveup').onclick = () => ctx.done('fail', 'acoperit ' + Math.floor(done/total*100) + '% (zone moarte)');
-    }, 60);
-  }},
-{ id:'multi', icon:'✋', name:'Multi-touch', desc:'Câte degete detectează simultan',
-  run(ctx){
-    let max = 0;
-    const b = body('<div id="mt" style="position:relative;flex:1;min-height:55vh;border:1px dashed var(--line);border-radius:14px;touch-action:none;overflow:hidden"><div class="float" style="top:50%"><div class="huge" id="mx">0</div><div class="mut">Pune cât mai multe degete simultan</div></div></div>');
-    const a = $('#mt');
-    const draw = e => { e.preventDefault(); a.querySelectorAll('.dot').forEach(d=>d.remove()); const r=a.getBoundingClientRect();
-      [...e.touches].forEach((t,i)=>{ const d=document.createElement('div'); d.className='dot'; d.style.left=(t.clientX-r.left)+'px'; d.style.top=(t.clientY-r.top)+'px'; d.textContent=i+1; a.appendChild(d); });
-      if (e.touches.length>max){ max=e.touches.length; $('#mx').textContent=max; } };
-    ['touchstart','touchmove','touchend','touchcancel'].forEach(ev=>a.addEventListener(ev,draw,{passive:false}));
-    foot([['✗ Problemă','dng',()=>ctx.done('fail','max '+max+' puncte')],['✓ Gata','pri',()=>ctx.done(max>=2?'pass':'fail','max '+max+' puncte')]]);
-  }},
-{ id:'difuzor', icon:'🔊', name:'Difuzor', desc:'Numără bipurile auzite',
-  run(ctx){
-    let n = 0, tries = 0, ac;
-    const b = body('<div class="center"><div class="huge">🔊</div><p>Dă volumul la maxim, apasă <b>Redă</b> și numără bipurile.</p><button class="pri big" id="play">▶ Redă</button><p class="mut" id="sp" style="margin-top:14px"></p><div class="row" id="ans" style="justify-content:center;display:none"></div></div>');
-    const play = async () => {
-      ac = ac || new (window.AudioContext||window.webkitAudioContext)(); await ac.resume();
-      if (!n) n = 2 + Math.floor(Math.random()*4);
-      const t0 = ac.currentTime + 0.1;
-      for (let k=0;k<n;k++){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value = 880; o.type='sine';
-        g.gain.setValueAtTime(0,t0+k*.55); g.gain.linearRampToValueAtTime(.9,t0+k*.55+.02); g.gain.setValueAtTime(.9,t0+k*.55+.25); g.gain.linearRampToValueAtTime(0,t0+k*.55+.3);
-        o.connect(g).connect(ac.destination); o.start(t0+k*.55); o.stop(t0+k*.55+.32); }
-      $('#play').textContent = '↺ Redă din nou'; $('#sp').textContent = 'Câte bipuri ai auzit?'; $('#ans').style.display='flex';
-    };
-    $('#play').onclick = play;
-    $('#ans').innerHTML = [1,2,3,4,5,6].map(i=>`<button style="width:52px" data-n="${i}">${i}</button>`).join('') + '<button data-n="0">Nimic</button>';
-    $('#ans').querySelectorAll('button').forEach(x=>x.onclick=()=>{
-      const v=+x.dataset.n; tries++;
-      if (v===n) return ctx.done('pass', tries>1?'corect la a 2-a încercare':'');
-      if (v===0 || tries>=2) return ctx.done('fail', v===0?'nu se aude':'răspuns greșit de 2 ori (sunet distorsionat?)');
-      n = 0; $('#sp').innerHTML = '<span class="wr">Greșit. Mai încearcă o dată.</span>'; $('#ans').style.display='none'; $('#play').textContent='▶ Redă';
-    });
-    ctx.on(()=>ac&&ac.close());
-  }},
-{ id:'microfon', icon:'🎙', name:'Microfon', desc:'Nivel sunet + înregistrare și redare',
-  run(ctx){
-    let stream, ac, peak = 0, raf, rec, chunks=[];
-    body('<div class="center"><div class="huge">🎙</div><p>Pornește microfonul și vorbește sau suflă ușor.</p></div><div class="bar" style="height:18px"><i id="lv"></i></div><p class="center" id="mst">—</p><div class="row" style="justify-content:center"><button class="pri" id="mon">Pornește microfonul</button><button id="rec" style="display:none">⏺ Înregistrează 3s</button></div><audio id="pb" controls style="width:100%;display:none"></audio>');
-    $('#mon').onclick = async () => {
-      try { stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
-      catch(e){
-        try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
-        catch(e2){ $('#mst').innerHTML = await micDiag(e2); return; }
-      }
-      $('#mon').style.display='none'; if (window.MediaRecorder) $('#rec').style.display='';
-      ac = new (window.AudioContext||window.webkitAudioContext)(); const an = ac.createAnalyser(); an.fftSize=1024;
-      ac.createMediaStreamSource(stream).connect(an); const buf = new Float32Array(an.fftSize);
-      const loop = () => { an.getFloatTimeDomainData(buf); let s=0; for(const v of buf) s+=v*v; const rms=Math.sqrt(s/buf.length); const lv=Math.min(1,rms*6);
-        $('#lv').style.width = (lv*100)+'%'; if (lv>peak) peak=lv;
-        $('#mst').innerHTML = peak>0.25 ? '<span class="ok">✓ Sunet detectat (vârf '+Math.round(peak*100)+'%)</span>' : 'Vorbește… vârf '+Math.round(peak*100)+'%';
-        raf = requestAnimationFrame(loop); };
-      loop();
-    };
-    $('#rec').onclick = () => { chunks=[]; rec = new MediaRecorder(stream); rec.ondataavailable=e=>chunks.push(e.data);
-      rec.onstop = () => { const a=$('#pb'); a.src = URL.createObjectURL(new Blob(chunks,{type:rec.mimeType})); a.style.display=''; a.play().catch(()=>{}); $('#rec').disabled=false; $('#rec').textContent='⏺ Înregistrează 3s'; };
-      rec.start(); $('#rec').disabled=true; $('#rec').textContent='Înregistrez…'; setTimeout(()=>rec.state!=='inactive'&&rec.stop(),3000); };
-    ctx.on(()=>{ cancelAnimationFrame(raf); stream&&stream.getTracks().forEach(t=>t.stop()); ac&&ac.close(); });
-    passFail(ctx,'✓ Funcționează','✗ Defect',()=>'vârf '+Math.round(peak*100)+'%');
-  }},
-...['environment','user'].map(face=>({ id: face==='user'?'camfata':'camspate', icon: face==='user'?'🤳':'📷', name: face==='user'?'Cameră frontală':'Cameră principală' + ' + lanternă', desc: face==='user'?'Previzualizare, focalizare, pete':'Previzualizare, focalizare, blitz',
-  run(ctx){
-    let stream, torch=false, info='';
-    body('<video id="vid" playsinline autoplay muted></video><p class="center mut" id="cst">Se pornește camera…</p><div class="row" style="justify-content:center"><button id="trc" style="display:none">🔦 Lanternă</button><button id="sw" style="display:none">🔄 Altă cameră</button></div><p class="mut center" style="font-size:12px">Verifică: imagine clară, focalizare, fără pete/praf, fără linii.</p>');
-    let devIdx = 0, vids = [];
-    const start = async (deviceId) => {
-      stream && stream.getTracks().forEach(t=>t.stop());
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({video: deviceId ? {deviceId:{exact:deviceId}} : {facingMode:{ideal:face}, width:{ideal:1920}}, audio:false});
-      } catch(e){ $('#cst').innerHTML = await micDiag(e,'camera'); return; }
-      $('#vid').srcObject = stream; const tr = stream.getVideoTracks()[0]; const st = tr.getSettings?.()||{};
-      info = (st.width&&st.height? st.width+'×'+st.height : '') ;
-      $('#cst').textContent = (tr.label||'cameră') + (info?' · '+info:'');
-      const cap = tr.getCapabilities?.()||{};
-      if (face==='environment') { $('#trc').style.display = cap.torch ? '' : 'none'; if (!cap.torch) $('#cst').textContent += ' · lanterna nu e controlabilă din browser'; }
-      try { vids = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'); if (vids.length>2 && face==='environment') $('#sw').style.display=''; } catch(e){}
-    };
-    $('#trc').onclick = async () => { torch=!torch; try{ await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch}]}); $('#trc').classList.toggle('pri',torch);}catch(e){ toast('Lanterna nu răspunde'); } };
-    $('#sw').onclick = () => { devIdx=(devIdx+1)%vids.length; start(vids[devIdx].deviceId); };
-    start();
-    ctx.on(()=>stream&&stream.getTracks().forEach(t=>t.stop()));
-    passFail(ctx,'✓ OK','✗ Defect',()=>info + (vids.length?' · '+vids.length+' camere':''));
-  }})),
-{ id:'vibratie', icon:'📳', name:'Vibrație', desc:'Motor de vibrație',
-  run(ctx){
-    if (!navigator.vibrate){ body('<div class="center"><div class="huge">📳</div><p>Browserul (iPhone/Safari) nu permite controlul vibrației.</p><p class="mut">Verifică manual: comutatorul Silent sau o notificare.</p></div>'); return foot([['✗ Defect','dng',()=>ctx.done('fail','manual')],['Sari','',()=>ctx.done('skip','nesuportat de browser')],['✓ OK manual','pri',()=>ctx.done('pass','verificat manual')]]); }
-    body('<div class="center"><div class="huge">📳</div><p>Apasă și ține telefonul în mână.</p><button class="pri big" id="vb">Vibrează</button></div>');
-    $('#vb').onclick = ()=> navigator.vibrate([500,200,500,200,500]);
-    passFail(ctx,'✓ Am simțit','✗ Nu vibrează');
-  }},
-{ id:'senzori', icon:'🧭', name:'Senzori mișcare', desc:'Accelerometru, giroscop, busolă',
-  run(ctx){
-    let acc = {min:[99,99,99],max:[-99,-99,-99]}, gyro = 0, events = 0, head = null, passed=false;
-    body('<p class="center">Înclină și rotește telefonul în toate direcțiile.</p><div class="level"><i id="bub"></i></div><div class="kv" id="sv" style="margin-top:10px"></div><p class="center" id="sst"></p><button class="pri big" id="sgo">Pornește senzorii</button>');
-    const onMo = e => { events++; const a=e.accelerationIncludingGravity||{}; const v=[a.x||0,a.y||0,a.z||0];
-      v.forEach((x,i)=>{ acc.min[i]=Math.min(acc.min[i],x); acc.max[i]=Math.max(acc.max[i],x); });
-      const r=e.rotationRate||{}; gyro=Math.max(gyro,Math.abs(r.alpha||0),Math.abs(r.beta||0),Math.abs(r.gamma||0));
-      const sx = isIOS?-1:1; $('#bub').style.left=(78+Math.max(-78,Math.min(78,-v[0]*8*sx)))+'px'; $('#bub').style.top=(78+Math.max(-78,Math.min(78,v[1]*8*sx)))+'px';
-      const rng = Math.max(...acc.max.map((m,i)=>m-acc.min[i]));
-      $('#sv').innerHTML = `<b>Accelerometru</b><span>x ${v[0].toFixed(1)} · y ${v[1].toFixed(1)} · z ${v[2].toFixed(1)}</span><b>Giroscop</b><span>max ${gyro.toFixed(0)}°/s</span><b>Busolă</b><span>${head==null?'—':Math.round(head)+'°'}</span>`;
-      const okA = rng>8, okG = gyro>60;
-      $('#sst').innerHTML = `<span class="${okA?'ok':'mut'}">${okA?'✓':'…'} accelerometru</span> &nbsp; <span class="${okG?'ok':'mut'}">${okG?'✓':'…'} giroscop</span>`;
-      if (okA && okG && !passed){ passed=true; navigator.vibrate&&navigator.vibrate(60); }
-    };
-    const onOr = e => { head = e.webkitCompassHeading ?? (e.absolute||e.alpha!=null ? 360-(e.alpha||0) : null); };
-    $('#sgo').onclick = async () => {
-      try { if (typeof DeviceMotionEvent!=='undefined' && DeviceMotionEvent.requestPermission){ const p = await DeviceMotionEvent.requestPermission(); if (p!=='granted') { $('#sst').innerHTML='<span class="no">Permisiune refuzată</span>'; return; } }
-            if (typeof DeviceOrientationEvent!=='undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission().catch(()=>{}); } catch(e){}
-      addEventListener('devicemotion',onMo); addEventListener('deviceorientationabsolute',onOr); addEventListener('deviceorientation',onOr);
-      $('#sgo').style.display='none';
-      setTimeout(()=>{ if(!events) $('#sst').innerHTML='<span class="no">Nu primesc date de la senzori</span>'; },3000);
-    };
-    ctx.on(()=>{ removeEventListener('devicemotion',onMo); removeEventListener('deviceorientationabsolute',onOr); removeEventListener('deviceorientation',onOr); });
-    const note = () => `accel ${passed||Math.max(...acc.max.map((m,i)=>m-acc.min[i]))>8?'ok':'?'}, giro ${gyro.toFixed(0)}°/s, busolă ${head==null?'n/a':'ok'}`;
-    foot([['✗ Defect','dng',()=>ctx.done('fail',note())],['✓ Gata','pri',()=>ctx.done(passed?'pass':(events?'fail':'skip'),note())]]);
-  }},
-{ id:'gps', icon:'📍', name:'GPS / localizare', desc:'Obține poziția și precizia',
-  run(ctx){
-    body('<div class="center"><div class="huge">📍</div><p>Ideal lângă geam sau afară. Poate dura până la 30 s.</p><button class="pri big" id="gg">Localizează</button><p id="gst" style="margin-top:12px"></p></div>');
-    let wid, best=null;
-    $('#gg').onclick = () => { if(!navigator.geolocation) return $('#gst').textContent='Nesuportat';
-      $('#gst').textContent='Caut semnal…'; $('#gg').style.display='none';
-      wid = navigator.geolocation.watchPosition(p=>{ const a=Math.round(p.coords.accuracy); if(best===null||a<best) best=a;
-        $('#gst').innerHTML = `<span class="${best<=50?'ok':'wr'}">Precizie ${best} m</span><br><span class="mut">${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}</span>`;
-      }, e=>{ $('#gst').innerHTML='<span class="no">'+esc(e.message||'eroare')+'</span>'; }, {enableHighAccuracy:true,timeout:30000,maximumAge:0}); };
-    ctx.on(()=>wid!=null&&navigator.geolocation.clearWatch(wid));
-    foot([['✗ Nu merge','dng',()=>ctx.done('fail',best?'precizie '+best+' m':'fără poziție')],['✓ OK','pri',()=>ctx.done(best!=null?'pass':'skip',best?'precizie '+best+' m':'neverificat')]]);
-  }},
-{ id:'incarcare', icon:'🔌', name:'Baterie & încărcare', desc:'Nivel baterie, detectare încărcător',
-  run(ctx){
-    if (!navigator.getBattery){ body('<div class="center"><div class="huge">🔌</div><p>Browserul nu expune bateria (iPhone/Safari).</p><p>Conectează încărcătorul: apare simbolul de încărcare?</p><p class="mut">Sănătatea bateriei: Setări › Baterie › Sănătate.</p></div>'); return passFail(ctx,'✓ Se încarcă','✗ Nu se încarcă',()=>'verificat manual'); }
-    let b, changed=false;
-    body('<div class="center"><div class="huge" id="bl">…</div><p id="bs"></p><p class="mut">Conectează sau deconectează încărcătorul. Testul trece automat când e detectată schimbarea.</p><p class="mut" style="font-size:12px">Sănătatea bateriei (capacitate, cicluri) nu poate fi citită din browser.</p></div>');
-    const upd = () => { $('#bl').textContent = Math.round(b.level*100)+'%'; $('#bs').innerHTML = b.charging ? '<span class="ok">⚡ Se încarcă</span>' : 'Pe baterie'; };
-    const ch = () => { upd(); if(!changed){ changed=true; navigator.vibrate&&navigator.vibrate(60); setTimeout(()=>ctx.done('pass','nivel '+Math.round(b.level*100)+'%, port de încărcare detectat'),900);} };
-    navigator.getBattery().then(x=>{ b=x; upd(); b.addEventListener('chargingchange',ch); ctx.on(()=>b.removeEventListener('chargingchange',ch)); });
-    passFail(ctx,'✓ Se încarcă','✗ Nu se încarcă',()=>b?'nivel '+Math.round(b.level*100)+'%':'');
-  }},
-{ id:'nfc', icon:'📶', name:'NFC', desc:'Apropie un card contactless',
-  run(ctx){
-    if (!('NDEFReader' in window)){ body('<div class="center"><div class="huge">📶</div><p>NFC nu poate fi testat din acest browser (doar Chrome pe Android).</p><p class="mut">Pe iPhone: verifică manual cu Apple Pay.</p></div>'); return foot([['✗ Defect','dng',()=>ctx.done('fail','manual')],['Sari','',()=>ctx.done('skip','nesuportat de browser')],['✓ OK manual','pri',()=>ctx.done('pass','verificat manual')]]); }
-    const ab = new AbortController(); ctx.on(()=>ab.abort());
-    body('<div class="center"><div class="huge">📶</div><p>Activează NFC din setări, apasă <b>Scanează</b> și apropie un card bancar sau o etichetă NFC de spatele telefonului.</p><button class="pri big" id="nf">Scanează</button><p id="nst" style="margin-top:12px"></p></div>');
-    $('#nf').onclick = async () => { try { const r = new NDEFReader(); await r.scan({signal:ab.signal}); $('#nst').textContent='Apropie cardul…';
-        const hit = () => { navigator.vibrate&&navigator.vibrate(80); ctx.done('pass','tag detectat'); };
-        r.onreading = hit; r.onreadingerror = hit;
-      } catch(e){ $('#nst').innerHTML='<span class="no">'+esc(e.name==='NotAllowedError'?'Permisiune refuzată':e.name==='NotReadableError'?'NFC dezactivat sau lipsă':e.message)+'</span>'; } };
-    passFail(ctx,'✓ OK','✗ Nu detectează');
-  }},
-{ id:'manual', icon:'✅', name:'Verificări manuale', desc:'Butoane, biometrie, SIM, WiFi, cască…',
-  run(ctx){
-    const items = ['Buton pornire','Butoane volum','Comutator silent (iPhone)','Amprentă / Face ID','Cască apel (sună pe cineva)','Microfon în apel','Senzor proximitate (ecranul se stinge în apel)','SIM / semnal rețea','Wi-Fi','Bluetooth','Port încărcare / mufă căști','Carcasă / ramă / sticlă spate'];
-    const v = (state.results.manual && state.results.manual.items) || {};
-    body('<p class="mut" style="margin:0">Marchează ce ai verificat. Ce lași necompletat nu intră în rezultat.</p><div class="chk">' + items.map((t,i)=>`<div class="it" data-i="${i}"><span>${t}</span><button data-v="ok">OK</button><button data-v="no">Defect</button></div>`).join('') + '</div>');
-    const paint = () => document.querySelectorAll('.chk .it').forEach(r=>{ const k=items[r.dataset.i]; r.querySelectorAll('button').forEach(b=>b.className = v[k]===b.dataset.v ? (b.dataset.v==='ok'?'sel-ok':'sel-no') : ''); });
-    document.querySelectorAll('.chk .it button').forEach(b=>b.onclick=()=>{ const k=items[b.closest('.it').dataset.i]; v[k] = v[k]===b.dataset.v ? undefined : b.dataset.v; paint(); });
-    paint();
-    foot([['Toate OK','',()=>{ items.forEach(k=>v[k]='ok'); paint(); }],['✓ Salvează','pri',()=>{
-      const bad = items.filter(k=>v[k]==='no'), ok = items.filter(k=>v[k]==='ok');
-      const clean = {}; items.forEach(k=>{ if (v[k]) clean[k]=v[k]; });
-      ctx.done(bad.length?'fail':ok.length?'pass':'skip', bad.length?'defect: '+bad.join(', '):ok.length+'/'+items.length+' verificate', {items:clean});
-    }]]);
-  }},
-];
-
-/* ================= UI LISTĂ ================= */
-const LBL = {pass:'✓ OK', fail:'✗ Defect', skip:'— Sărit'};
-function renderList(){
-  $('#tests').innerHTML = TESTS.map(t=>{ const r=state.results[t.id];
-    return `<div class="t" data-id="${t.id}"><div class="ic">${t.icon}</div><div class="nm"><div>${t.name}</div><small>${esc(r&&r.note?r.note:t.desc)}</small></div><span class="pill ${r?r.s:''}">${r?LBL[r.s]:'Netestat'}</span></div>`; }).join('');
-  $('#tests').querySelectorAll('.t').forEach(el=>el.onclick=()=>single(el.dataset.id));
-  const n = TESTS.filter(t=>state.results[t.id]).length;
-  $('#progTxt').textContent = n + '/' + TESTS.length; $('#progBar').style.width = (n/TESTS.length*100)+'%';
-  $('#runAll').textContent = n===0 ? '▶ Pornește toate testele' : n<TESTS.length ? '▶ Continuă testele rămase' : '↺ Toate testele au fost făcute';
-  renderReport();
-}
-async function single(id){ const t = TESTS.find(x=>x.id===id); stopAll=false; const r = await runTest(t); if (r) { state.results[id]=r; save(); renderList(); } }
-
-$('#runAll').onclick = async () => {
-  stopAll = false;
-  let list = TESTS.filter(t=>!state.results[t.id]);
-  if (!list.length) { if (!confirm('Reiei toate testele de la început?')) return; list = TESTS; }
-  for (const t of list) { if (stopAll) break; const r = await runTest(t); if (r){ state.results[t.id]=r; save(); renderList(); } await sleep(250); }
-  if (TESTS.every(t=>state.results[t.id])) { $('#reportCard').scrollIntoView({behavior:'smooth'}); toast('Testare completă'); }
-};
-
-/* ================= RAPORT ================= */
-function report(){
-  const r = {v:VERSION, shop:CONFIG.shop, ticket, date:new Date().toISOString(), device:state.device, imei1:state.imei1, imei2:state.imei2,
-    imeiValid: state.imei1 ? luhn(state.imei1)&&state.imei1.length===15 : null, imeiStatus:state.imeiStatus, notes:state.notes, tests:{}};
-  TESTS.forEach(t=>{ const x=state.results[t.id]; r.tests[t.id] = x ? {s:x.s, note:x.note||''} : null; });
-  return r;
-}
-function reportText(){
-  const r = report(), sym={pass:'✅',fail:'❌',skip:'➖'};
-  let s = `RAPORT TEST TELEFON${ticket?' · Fișa #'+ticket:''}\n${new Date().toLocaleString('ro-RO')}\n\n`;
-  s += `Model: ${r.device.model||'?'}\nSistem: ${r.device.os||''}\nEcran: ${r.device.screen||''}\n`;
-  if (r.imei1) s += `IMEI: ${r.imei1}${r.imeiValid?' (valid)':' (INVALID)'}${r.imei2?' / '+r.imei2:''}\nBlacklist: ${r.imeiStatus||'neverificat'}\n`;
-  s += '\n' + TESTS.map(t=>{ const x=state.results[t.id]; return `${x?sym[x.s]:'⬜'} ${t.name}${x&&x.note?' – '+x.note:''}`; }).join('\n');
-  if (r.notes) s += `\n\nObservații: ${r.notes}`;
-  return s;
-}
-function compact(){ // cod scurt pentru QR, citibil de aplicația de vânzări
-  const c={pass:'P',fail:'F',skip:'S'};
-  return [VERSION, ticket, state.imei1, state.imei2, state.imeiStatus, (state.device.model||'').slice(0,30),
-    TESTS.map(t=>t.id+':'+(state.results[t.id]?c[state.results[t.id].s]:'-')).join(','), (state.notes||'').slice(0,80)].join('|');
-}
-function renderReport(){
-  const v = Object.values(state.results), p=v.filter(x=>x.s==='pass').length, f=v.filter(x=>x.s==='fail').length, s=v.filter(x=>x.s==='skip').length;
-  $('#score').innerHTML = `<div><b class="ok">${p}</b>OK</div><div><b class="no">${f}</b>Defecte</div><div><b class="wr">${s}</b>Sărite</div><div><b>${TESTS.length-v.length}</b>Rămase</div>`;
-}
-$('#btnCopy').onclick = () => copy(reportText());
-$('#btnShare').onclick = () => navigator.share ? navigator.share({title:'Raport test telefon', text:reportText()}).catch(()=>{}) : copy(reportText());
-$('#btnJson').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(report(),null,2)],{type:'application/json'})); a.download='test-'+(ticket||state.imei1||Date.now())+'.json'; a.click(); };
-$('#btnQr').onclick = () => { const o=$('#qrOut'); o.innerHTML='<div class="qr" id="rq"></div><p class="mut">Scanează din aplicația de service</p>';
-  if (window.QRCode) new QRCode($('#rq'),{text:compact(),width:230,height:230,correctLevel:QRCode.CorrectLevel.L}); else o.innerHTML='<pre>'+esc(compact())+'</pre>'; };
-if (CONFIG.reportEndpoint) { $('#btnSend').style.display=''; $('#btnSend').onclick = async () => {
-  try { const r = await fetch(CONFIG.reportEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report())}); toast(r.ok?'Raport trimis ✓':'Eroare '+r.status); } catch(e){ toast('Nu s-a putut trimite'); } }; }
-$('#btnReset').onclick = () => { if (!confirm('Ștergi toate rezultatele?')) return; state.results={}; state.imei1=state.imei2=state.imeiStatus=state.notes=''; save(); location.reload(); };
-
-/* ================= INIT ================= */
-$('#imei1').value = state.imei1||''; $('#imei2').value = state.imei2||''; $('#notes').value = state.notes||'';
-$('#imeiStatus').value = state.imeiStatus||'';
-$('#imei1').oninput = $('#imei2').oninput = onImei;
-$('#imeiStatus').onchange = e => { state.imeiStatus = e.target.value; save(); };
-$('#notes').oninput = e => { state.notes = e.target.value; save(); };
-if (!navigator.maxTouchPoints && innerWidth > 800) {
-  $('#deskCard').style.display='';
-  $('#selfUrl').textContent = location.href;
-  if (window.QRCode) new QRCode($('#selfQr'),{text:location.href,width:200,height:200});
-}
-if (!window.isSecureContext) toast('Atenție: camera/microfonul cer HTTPS');
-(function policyCheck(){ // avertizează din start dacă mediul blochează senzorii
-  const fp = document.featurePolicy; if (!fp) return;
-  const L = {camera:'cameră',microphone:'microfon',geolocation:'GPS',accelerometer:'accelerometru',gyroscope:'giroscop',magnetometer:'busolă'};
-  const blocked = Object.keys(L).filter(k=>{ try { return fp.features().includes(k) && !fp.allowsFeature(k); } catch(e){ return false; } });
-  if (!blocked.length) return;
-  const inFrame = window.top !== window.self;
-  const c = document.createElement('div'); c.className='card'; c.style.borderColor='#6e2a2d';
-  c.innerHTML = `<h2 class="no">⛔ Acces blocat: ${blocked.map(k=>L[k]).join(', ')}</h2><p class="mut" style="margin:0">${inFrame
-    ? 'Pagina rulează într-o previzualizare (iframe) care blochează senzorii. Deschide linkul direct în Chrome/Safari.'
-    : 'Serverul trimite headerul <b>Permissions-Policy</b> care blochează aceste funcții. Modifică .htaccess / pluginul de securitate.'}</p>`;
-  document.querySelector('header').after(c);
-})();
-deviceInfo().then(()=>{ onImei(); });
-renderList();
-</script>
+<script src="core.js?v=2"></script>
+<script src="tests.js?v=2"></script>
+<script>init();</script>
 </body>
 </html>
