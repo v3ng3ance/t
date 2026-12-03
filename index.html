@@ -231,6 +231,8 @@ const CONFIG = {
   }
 };
 const VERSION = 'PT2';
+// Setat de telefon.php când pagina e deschisă dintr-un link generat în aplicația de vânzări
+const PTC = window.PT_CFG || {};
 
 /* ================= UTILITARE ================= */
 const $ = s => document.querySelector(s);
@@ -238,7 +240,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const params = new URLSearchParams(location.search);
-const ticket = (params.get('id')||'').replace(/[^\w-]/g,'').slice(0,20);
+const ticket = String(PTC.ticket || params.get('id') || '').replace(/[^\w-]/g,'').slice(0,40);
 const UA = navigator.userAgent;
 const isIOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 const isAndroid = /Android/.test(UA);
@@ -477,14 +479,14 @@ function renderList(){
   renderReport();
 }
 async function afterResult(id){ if (['refresh','perf'].includes(id)) { if (isIOS) await deviceInfo(); else { renderDevice(); renderAuth(); } } }
-async function single(id){ const t = TESTS.find(x=>x.id===id); stopAll=false; const r = await runTest(t); if (r){ state.results[id]=r; save(); await afterResult(id); renderList(); } }
+async function single(id){ const t = TESTS.find(x=>x.id===id); stopAll=false; const r = await runTest(t); if (r){ state.results[id]=r; save(); await afterResult(id); renderList(); autoSend(); } }
 async function runAll(){
   stopAll = false;
   let list = TESTS.filter(t=>!state.results[t.id] && !t.optional);
   if (!list.length) list = TESTS.filter(t=>!state.results[t.id]);
   if (!list.length) { if (!confirm('Reiei toate testele de la început?')) return; list = TESTS.filter(t=>!t.optional); }
   for (const t of list) { if (stopAll) break; const r = await runTest(t); if (r){ state.results[t.id]=r; save(); await afterResult(t.id); renderList(); } await sleep(250); }
-  if (TESTS.every(t=>state.results[t.id] || t.optional)) { $('#reportCard').scrollIntoView({behavior:'smooth'}); toast('Testare completă'); }
+  if (TESTS.every(t=>state.results[t.id] || t.optional)) { $('#reportCard').scrollIntoView({behavior:'smooth'}); toast('Testare completă'); autoSend(); }
 }
 
 /* ================= NOTĂ + PREȚ ================= */
@@ -576,12 +578,18 @@ function printReport(){
 
 /* ================= SERVER ================= */
 function techKey(){ let k=''; try{ k=localStorage.getItem('pt_key')||''; }catch(e){} if(!k){ k=prompt('Cheia API (din server/config.php)')||''; try{ localStorage.setItem('pt_key',k);}catch(e){} } return k; }
-async function sendReport(){
-  if (!CONFIG.server) return toast('Serverul nu e configurat (CONFIG.server)');
-  try { const r = await fetch(CONFIG.server+'?action=save',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(report())});
-    const j = await r.json(); toast(j.ok ? 'Raport salvat pe server (#'+j.id+')' : 'Eroare: '+(j.error||r.status)); }
-  catch(e){ toast('Nu s-a putut trimite'); }
+async function sendReport(silent){
+  const url = PTC.saveUrl || (CONFIG.server ? CONFIG.server+'?action=save' : '');
+  if (!url) return toast('Serverul nu e configurat (CONFIG.server)');
+  try { const r = await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(report())});
+    const j = await r.json();
+    if (j.ok) { state.sentAt = Date.now(); save(); toast(PTC.saveUrl ? '✓ Raport trimis la service' : 'Raport salvat pe server (#'+j.id+')', 3000); }
+    else toast('Eroare: '+(j.error||r.status), 4000); }
+  catch(e){ if (!silent) toast('Nu s-a putut trimite – verifică internetul'); }
 }
+// în modul „link din service”: trimite automat când testele principale sunt gata (și la fiecare re-test)
+let autoT = null;
+function autoSend(){ if (!PTC.autoSend) return; if (!TESTS.every(t=>state.results[t.id] || t.optional)) return; clearTimeout(autoT); autoT = setTimeout(()=>sendReport(true), 800); }
 async function history(){
   if (!CONFIG.server) return toast('Serverul nu e configurat');
   const im = state.imei1 || prompt('IMEI de căutat'); if (!im) return;
@@ -612,7 +620,9 @@ function init(){
   $('#btnPdf').onclick = printReport;
   $('#btnQr').onclick = () => { const o=$('#qrOut'); o.innerHTML='<div class="qr" id="rq"></div><p class="mut">Scanează din aplicația de service</p>';
     if (window.QRCode) new QRCode($('#rq'),{text:compact(),width:230,height:230,correctLevel:QRCode.CorrectLevel.L}); else o.innerHTML='<pre>'+esc(compact())+'</pre>'; };
-  if (CONFIG.server) { $('#btnSend').style.display=''; $('#btnSend').onclick = sendReport; }
+  if (CONFIG.server || PTC.saveUrl) { $('#btnSend').style.display=''; $('#btnSend').onclick = () => sendReport(); }
+  if (PTC.saveUrl) { $('#btnSend').textContent = '📤 Trimite la service'; $('#btnSend').className = 'pri'; $('#imeiStatus').closest('.tech-only') && null;
+    $('#sub').textContent = (ticket ? 'Fișa #' + ticket + ' · ' : '') + CONFIG.shop + ' · rezultatele se trimit automat la service'; }
   $('#btnHist').onclick = history;
   $('#btnReset').onclick = () => { if (!confirm('Ștergi toate rezultatele?')) return; try{localStorage.removeItem(KEY);}catch(e){} location.reload(); };
   $('#btnExitTech').onclick = () => setTech(false);
@@ -624,7 +634,7 @@ function init(){
   policyCheck();
   deviceInfo().then(onImei);
   renderList();
-  if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if (!PTC.noSW && 'serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 function policyCheck(){
   const fp = document.featurePolicy; if (!fp) return;
