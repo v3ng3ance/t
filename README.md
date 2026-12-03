@@ -20,4 +20,4 @@ Link: **https://v3ng3ance.github.io/t/** · opțional `?id=NR_FISA` · `?tech` c
 - Istoric pe server (opțional): vezi `server/`
 
 ## Actualizare listă modele
-`models.json` e generat din [androidtrackers/certified-android-devices](https://github.com/androidtrackers/certified-android-devices) (MIT).
+Lista de modele (în `index.html`, blocul `modelsData`) e generată din [androidtrackers/certified-android-devices](https://github.com/androidtrackers/certified-android-devices) (MIT).
