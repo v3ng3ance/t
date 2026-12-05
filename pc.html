@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test calculator · Team Mobile</title>
+<meta name="theme-color" content="#f4f5fb" id="thColor">
+<script>try{if(localStorage.getItem('tt-theme')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('thColor').content='#0f1020';}}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--line:#e3e4ef;--txt:#1d1f2b;--mut:#6b6f80;--acc:#413cb8;--btn:#eef0f7;--inset:#f8f9fc;--pass-bg:#e3f6e8;--pass-fg:#1b7a35;--fail-bg:#fde8e7;--fail-fg:#c62828;--warn-bg:#fff4dc;--warn-fg:#946200;--key:#fff;--shadow:0 2px 12px rgba(30,30,90,.06)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1020;--card:#181a2e;--line:#2b2e48;--txt:#e9eaf5;--mut:#9a9db5;--acc:#5b57e0;--btn:#24264a;--inset:#14162a;--pass-bg:#12361d;--pass-fg:#56d364;--fail-bg:#4a1a1c;--fail-fg:#ff8b84;--warn-bg:#3a2d0f;--warn-fg:#e3b341;--key:#1f2140;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.logo{width:42px;height:42px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800}
+header h1{font-size:20px;margin:0}header small{color:var(--mut);display:block;font-size:12.5px}
+.thb{margin-left:auto;width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px}.kv b{color:var(--mut);font-weight:500}
+button{appearance:none;border:1px solid var(--line);background:var(--btn);color:var(--txt);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(.97)}button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.big{width:100%;padding:15px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tests{display:grid;gap:8px;margin-top:12px}
+.t{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--inset);cursor:pointer}
+.t:hover{border-color:var(--acc)}
+.t .ic{font-size:22px;width:30px;text-align:center}.t .nm{flex:1}.t .nm div{font-weight:600}.t .nm small{color:var(--mut);font-size:12.5px}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--btn);color:var(--mut);white-space:nowrap}
+.pill.pass{background:var(--pass-bg);color:var(--pass-fg)}.pill.fail{background:var(--fail-bg);color:var(--fail-fg)}.pill.skip{background:var(--warn-bg);color:var(--warn-fg)}
+.bar{height:8px;background:var(--btn);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+/* fereastra testului */
+#stage{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
+#stage.on{display:flex}
+#stage .sh{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+#stage .sh b{flex:1;font-size:17px}
+#stage .sb{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center}
+#stage .sb>*{max-width:1000px;width:100%}
+#stage .sf{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center;background:var(--card)}
+#stage .sf button{min-width:180px;padding:13px}
+.okb{background:var(--pass-bg);color:var(--pass-fg);border-color:transparent}.nob{background:var(--fail-bg);color:var(--fail-fg);border-color:transparent}
+#full{position:fixed;inset:0;z-index:80;display:none;cursor:none}
+#full .tip{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);color:#fff;mix-blend-mode:difference;font-weight:700;font-size:18px;text-align:center;transition:opacity .6s}
+.center{text-align:center}
+.huge{font-size:40px;font-weight:800;text-align:center}
+/* tastatură */
+.kb{display:flex;flex-direction:column;gap:5px;user-select:none;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.kr{display:flex;gap:5px}
+.k{flex:1 1 0;min-width:0;height:42px;border:1px solid var(--line);border-radius:7px;background:var(--key);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mut);transition:background .1s}
+.k.dn{background:var(--acc);color:#fff;border-color:var(--acc)}
+.k.ok{background:var(--pass-bg);color:var(--pass-fg);border-color:transparent}
+.gap{flex:.4 1 0;visibility:hidden}
+/* mouse */
+.mz{height:260px;border:2px dashed var(--line);border-radius:14px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:var(--card);user-select:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:8px 12px;border-radius:99px;background:var(--btn);font-weight:600;font-size:13px}
+.chip.ok{background:var(--pass-bg);color:var(--pass-fg)}
+.meter{height:26px;background:var(--btn);border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .06s}
+video{width:100%;max-height:60vh;background:#000;border-radius:12px}
+.score{display:flex;gap:10px;text-align:center}.score div{flex:1;background:var(--inset);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:12.5px}.score b{font-size:24px;display:block}
+textarea{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.toast.on{opacity:1}
+#printArea{display:none}
+@media print{body{background:#fff;color:#000}.wrap,#stage,.toast{display:none!important}#printArea{display:block;font:11pt/1.4 Arial,sans-serif}#printArea table{width:100%;border-collapse:collapse;margin:8px 0}#printArea td,#printArea th{border:1px solid #999;padding:4px 6px;text-align:left}#printArea th{background:#eee}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">TM</div>
+    <div><h1>Test calculator</h1><small id="sub">Laptop sau PC · Windows și Mac · direct din browser</small></div>
+    <button class="thb" id="thBtn" title="Temă deschisă / închisă">🌙</button>
+  </header>
+
+  <div class="card">
+    <h2>🧪 Teste <span class="mut" id="progTxt" style="margin-left:auto;font-weight:500"></span></h2>
+    <div class="bar" style="margin-bottom:12px"><i id="progBar"></i></div>
+    <button class="pri big" id="runAll">▶ Pornește toate testele</button>
+    <div class="tests" id="tests"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>💻 Sistem</h2><div class="kv" id="sysInfo"></div></div>
+    <div class="card"><h2>🖥 Ecran și placă video</h2><div class="kv" id="gpuInfo"></div></div>
+  </div>
+
+  <div class="card" id="reportCard">
+    <h2>📋 Raport</h2>
+    <div class="score" id="score"></div>
+    <label class="mut" style="display:block;margin:12px 0 4px">Observații</label>
+    <textarea id="notes" rows="2" placeholder="ex: zgârieturi pe capac, o tastă se blochează…"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="pri" id="btnPrint">🖨 PDF / Tipărire</button>
+      <button id="btnCopy">📄 Copiază raportul</button>
+      <button id="btnReset">↺ Resetează</button>
+    </div>
+  </div>
+  <p class="mut center" style="font-size:11.5px">Testele rulează local în browser. Nimic nu e trimis nicăieri. </p>
+  <p class="center"><a id="phoneLink" href="./?pc=1" style="color:var(--acc);font-weight:600;text-decoration:none">📱 Deschide testul pentru telefon</a></p>
+</div>
+
+<div id="stage"><div class="sh"><b id="stTitle"></b><button id="stSkip">Sari ⏭</button><button id="stStop">✕ Închide</button></div><div class="sb" id="stBody"></div><div class="sf" id="stFoot"></div></div>
+<div id="full"><div class="tip" id="fullTip"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const UA = navigator.userAgent;
+const isMac = /Mac/.test(navigator.platform) || /Mac OS X/.test(UA);
+const isWin = /Win/.test(navigator.platform) || /Windows/.test(UA);
+const OSN = isMac ? 'macOS' : isWin ? 'Windows' : /Linux/.test(UA) ? 'Linux' : /CrOS/.test(UA) ? 'ChromeOS' : 'necunoscut';
+const ticket = (new URLSearchParams(location.search).get('id') || '').replace(/[^\w-]/g,'').slice(0,40);
+if (ticket) $('#sub').textContent = 'Fișa #' + ticket + ' · ' + OSN;
+const KEY = 'pc-test-' + (ticket || 'local');
+let state = {}; try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+state.results = state.results || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+const toast = (t) => { const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),2200); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* temă */
+(function(){ const b=$('#thBtn'), d=document.documentElement; const upd=()=>{ b.textContent = d.dataset.theme==='dark'?'☀️':'🌙'; $('#thColor').content = d.dataset.theme==='dark'?'#0f1020':'#f4f5fb'; };
+  b.onclick=()=>{ const k = d.dataset.theme==='dark'?'light':'dark'; if(k==='dark') d.dataset.theme='dark'; else delete d.dataset.theme; try{localStorage.setItem('tt-theme',k)}catch(e){} upd(); }; upd(); })();
+
+/* ===== informații ===== */
+function gpu(){ try { const c=document.createElement('canvas'), g=c.getContext('webgl2')||c.getContext('webgl'); if(!g) return {r:'—',v:'—',w:'nu'};
+  const e=g.getExtension('WEBGL_debug_renderer_info'); return { r: e? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER), v: e? g.getParameter(e.UNMASKED_VENDOR_WEBGL):g.getParameter(g.VENDOR), w: c.getContext('webgl2')?'WebGL 2':'WebGL 1', m: g.getParameter(g.MAX_TEXTURE_SIZE) }; } catch(e){ return {r:'—',v:'—',w:'—'}; } }
+function browserName(){ const m = UA.match(/(Edg|OPR|Firefox|Chrome|Version)\/([\d.]+)/); if(!m) return 'necunoscut'; const n={Edg:'Edge',OPR:'Opera',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[m[1]]; return n+' '+m[2].split('.')[0]; }
+async function info(){
+  const g = gpu(); state.sys = state.sys || {};
+  let osv = OSN, arch = '';
+  try { if (navigator.userAgentData?.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['platformVersion','architecture','bitness','model']);
+      if (isWin && h.platformVersion) osv = 'Windows ' + (parseInt(h.platformVersion) >= 13 ? '11' : '10'); else if (isMac && h.platformVersion) osv = 'macOS ' + h.platformVersion;
+      arch = (h.architecture||'') + (h.bitness?' '+h.bitness+'-bit':''); } } catch(e){}
+  if (isMac && /Apple/.test(g.r) && !arch) arch = 'Apple Silicon (ARM)';
+  let bat = '—'; try { if (navigator.getBattery) { const b = await navigator.getBattery(); bat = Math.round(b.level*100)+'% · '+(b.charging?'se încarcă':'pe baterie'); state.sys.battery=bat; } } catch(e){}
+  let sto='—'; try { const e = await navigator.storage.estimate(); if (e.quota) sto = '~'+Math.round(e.quota/1e9*1.67)+' GB liberi (estimare)'; } catch(e){}
+  const sys = { 'Sistem': osv + (arch?' · '+arch:''), 'Browser': browserName(), 'Procesor': (navigator.hardwareConcurrency||'?')+' fire de execuție', 'RAM': navigator.deviceMemory ? '≥ '+navigator.deviceMemory+' GB (raportat de browser)' : 'nu e raportat de browser', 'Stocare': sto, 'Baterie': bat, 'Ecran tactil': navigator.maxTouchPoints>0 ? 'da ('+navigator.maxTouchPoints+' puncte)' : 'nu' };
+  const dpr = devicePixelRatio || 1;
+  const scr = { 'Rezoluție': Math.round(screen.width*dpr)+' × '+Math.round(screen.height*dpr)+' px'+(dpr!==1?' (scalare '+Math.round(dpr*100)+'%)':''), 'Culori': screen.colorDepth+' bit'+(matchMedia('(dynamic-range: high)').matches?' · HDR':'')+(matchMedia('(color-gamut: p3)').matches?' · gamă P3':''), 'Placă video': g.r, 'Producător GPU': g.v, 'Grafică 3D': g.w + (g.m?' · texturi '+g.m+' px':''), 'Monitoare': screen.isExtended ? 'mai multe' : '1' };
+  state.sys = Object.assign(state.sys, sys, scr); save();
+  $('#sysInfo').innerHTML = Object.entries(sys).map(([k,v])=>`<b>${k}</b><span>${esc(v)}</span>`).join('');
+  $('#gpuInfo').innerHTML = Object.entries(scr).map(([k,v])=>`<b>${k}</b><span>${esc(v)}</span>`).join('');
+}
+
+/* ===== cadrul testelor ===== */
+let cur = null;
+function stage(title){ $('#stTitle').textContent=title; $('#stBody').innerHTML=''; $('#stFoot').innerHTML=''; $('#stage').classList.add('on'); }
+function body(h){ $('#stBody').innerHTML=h; }
+function foot(btns){ const f=$('#stFoot'); f.innerHTML=''; btns.forEach(([t,cls,fn])=>{ const b=document.createElement('button'); b.textContent=t; if(cls) b.className=cls; b.onclick=fn; f.appendChild(b); }); }
+function askOk(ctx, q){ foot([['✓ '+(q||'Funcționează'),'okb',()=>ctx.done('pass')],['✗ Are probleme','nob',()=>ctx.done('fail')]]); }
+async function goFull(el){ try { await (el||document.documentElement).requestFullscreen(); } catch(e){} }
+function exitFull(){ if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+
+const TESTS = [
+{ id:'screen', ic:'🖥', name:'Ecran – pixeli morți și pete', desc:'Culori pe tot ecranul', run(ctx){
+    const cols=['#ff0000','#00ff00','#0000ff','#ffffff','#000000','#808080','linear-gradient(90deg,#000,#fff)'];
+    const tips=['Roșu: caută puncte negre sau colorate','Verde','Albastru','Alb: pete, umbre, pixeli morți','Negru: pixeli aprinși, lumină pe margini','Gri: neuniformitate','Gradient: trepte vizibile'];
+    const f=$('#full'); let i=0; const show=()=>{ f.style.background=cols[i]; $('#fullTip').textContent=tips[i]+' · clic sau → pentru următoarea ('+(i+1)+'/'+cols.length+')'; $('#fullTip').style.opacity=1; clearTimeout(f._t); f._t=setTimeout(()=>$('#fullTip').style.opacity=0,2500); };
+    const next=()=>{ i++; if(i>=cols.length){ end(); body('<p class="center">Ai văzut pixeli morți, pete sau dungi?</p>'); foot([['✓ Ecran curat','okb',()=>ctx.done('pass')],['✗ Am văzut defecte','nob',()=>ctx.done('fail')]]); } else show(); };
+    const key=e=>{ if(['ArrowRight',' ','Enter'].includes(e.key)){ e.preventDefault(); next(); } if(e.key==='Escape') end(); };
+    const end=()=>{ f.style.display='none'; f.onclick=null; removeEventListener('keydown',key); exitFull(); };
+    f.style.display='block'; f.onclick=next; addEventListener('keydown',key); goFull(); show(); ctx.on(end);
+    body('<p class="center mut">Testul rulează pe tot ecranul.</p>');
+}},
+{ id:'refresh', ic:'⚡', name:'Rată de refresh', desc:'Măsoară Hz reali ai ecranului', run(ctx){
+    body('<div class="huge" id="hz">…</div><p class="center mut">Nu mișca mouse-ul 3 secunde.</p>');
+    let n=0, t0=performance.now(), stop=false; ctx.on(()=>stop=true);
+    const f=t=>{ if(stop) return; n++; if(t-t0<3000) requestAnimationFrame(f); else { const hz=Math.round(n/((t-t0)/1000)); const std=[60,75,90,100,120,144,165,240].reduce((a,b)=>Math.abs(b-hz)<Math.abs(a-hz)?b:a); $('#hz').textContent=std+' Hz'; ctx.data({hz:std}); setTimeout(()=>ctx.done('pass', std+' Hz'),900); } };
+    requestAnimationFrame(f);
+}},
+{ id:'keyboard', ic:'⌨️', name:'Tastatură', desc:'Apasă fiecare tastă, devine verde', run(ctx){
+    const L = isMac
+      ? [[['Escape','esc'],['F1'],['F2'],['F3'],['F4'],['F5'],['F6'],['F7'],['F8'],['F9'],['F10'],['F11'],['F12']],
+         [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','⌫',1.6]],
+         [['Tab','⇥',1.4],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.2]],
+         [['CapsLock','⇪',1.7],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','⏎',1.8]],
+         [['ShiftLeft','⇧',2.2],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','⇧',2.4]],
+         [['Fn','fn'],['ControlLeft','⌃'],['AltLeft','⌥'],['MetaLeft','⌘',1.3],['Space','',5.5],['MetaRight','⌘',1.3],['AltRight','⌥'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→']]]
+      : [[['Escape','Esc'],['F1'],['F2'],['F3'],['F4'],['F5'],['F6'],['F7'],['F8'],['F9'],['F10'],['F11'],['F12'],['Delete','Del']],
+         [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','⌫',1.8]],
+         [['Tab','Tab',1.4],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.4]],
+         [['CapsLock','Caps',1.7],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',2]],
+         [['ShiftLeft','Shift',2.3],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.6]],
+         [['ControlLeft','Ctrl',1.3],['MetaLeft','⊞'],['AltLeft','Alt'],['Space','',5.5],['AltRight','AltGr'],['ControlRight','Ctrl',1.2],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→']]];
+    const all = []; let h='<div class="kb">';
+    L.forEach(r=>{ h+='<div class="kr">'; r.forEach(([c,l,w])=>{ const lab = l===undefined?c:l; if(c!=='Fn') all.push(c); h+=`<div class="k" data-c="${c}" style="flex-grow:${w||1}">${esc(lab)}</div>`; }); h+='</div>'; });
+    h+='</div><p class="center" id="kcnt"></p><p class="center mut">Combinațiile de sistem (⊞ / ⌘, F11, Alt+Tab) pot fi prinse de sistem; dacă o tastă nu se aprinde, încearc-o într-un editor de text. Tasta '+(isMac?'fn':'Fn')+' nu se poate citi din browser.</p>';
+    body(h); const seen=new Set(state.kbSeen||[]);
+    const mark=()=>{ document.querySelectorAll('.k').forEach(k=>{ if(seen.has(k.dataset.c)) k.classList.add('ok'); }); $('#kcnt').textContent = seen.size+' din '+all.length+' taste testate'; };
+    const dn=e=>{ e.preventDefault(); const k=document.querySelector(`.k[data-c="${e.code}"]`); if(k){ k.classList.add('dn'); } seen.add(e.code); state.kbSeen=[...seen]; mark(); };
+    const up=e=>{ e.preventDefault(); const k=document.querySelector(`.k[data-c="${e.code}"]`); if(k) k.classList.remove('dn'); };
+    window._noEsc=true; addEventListener('keydown',dn,true); addEventListener('keyup',up,true); ctx.on(()=>{ window._noEsc=false; removeEventListener('keydown',dn,true); removeEventListener('keyup',up,true); });
+    mark();
+    foot([['✓ Toate tastele merg','okb',()=>ctx.done('pass', seen.size+'/'+all.length+' taste')],['✗ Unele taste nu merg','nob',()=>ctx.done('fail', 'nu merg: '+all.filter(c=>!seen.has(c)).join(', ').slice(0,200))]]);
+}},
+{ id:'mouse', ic:'🖱', name:'Mouse / touchpad', desc:'Clic stânga, dreapta, dublu-clic, scroll', run(ctx){
+    body('<div class="mz" id="mz"><b>Fă fiecare acțiune în acest chenar</b><div class="chips"><span class="chip" data-a="left">Clic stânga</span><span class="chip" data-a="right">Clic dreapta</span><span class="chip" data-a="dbl">Dublu-clic</span><span class="chip" data-a="middle">Clic mijloc</span><span class="chip" data-a="up">Scroll sus</span><span class="chip" data-a="down">Scroll jos</span><span class="chip" data-a="drag">Trage (ține apăsat și mișcă)</span></div><span class="mut" id="mzl"></span></div><p class="center mut">Pe touchpad: clic dreapta = clic cu două degete; scroll = două degete. Clicul din mijloc e opțional.</p>');
+    const mz=$('#mz'), got=new Set(); const hit=a=>{ got.add(a); const c=document.querySelector(`.chip[data-a="${a}"]`); if(c) c.classList.add('ok'); $('#mzl').textContent=got.size+' din 7'; };
+    let down=null;
+    mz.addEventListener('mousedown',e=>{ if(e.button===0){hit('left');down=[e.clientX,e.clientY];} if(e.button===1){e.preventDefault();hit('middle');} if(e.button===2) hit('right'); });
+    mz.addEventListener('mousemove',e=>{ if(down&&(e.buttons&1)&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>60) hit('drag'); });
+    mz.addEventListener('mouseup',()=>down=null);
+    mz.addEventListener('dblclick',()=>hit('dbl')); mz.addEventListener('contextmenu',e=>e.preventDefault());
+    mz.addEventListener('wheel',e=>{ e.preventDefault(); hit(e.deltaY<0?'up':'down'); },{passive:false});
+    foot([['✓ Totul merge','okb',()=>ctx.done('pass', got.size+'/7 acțiuni')],['✗ Are probleme','nob',()=>ctx.done('fail', 'acțiuni prinse: '+[...got].join(', '))]]);
+}},
+{ id:'speakers', ic:'🔊', name:'Difuzoare stânga / dreapta', desc:'Ton separat pe fiecare canal', run(ctx){
+    body('<p class="center">Apasă și ascultă: sunetul trebuie să vină din partea corectă, fără hârâit.</p><div class="row" style="justify-content:center"><button id="sL">◀ Stânga</button><button id="sB">Ambele</button><button id="sR">Dreapta ▶</button><button id="sS">🎵 Baleiaj 80 Hz–12 kHz</button></div>');
+    const A = new (window.AudioContext||window.webkitAudioContext)(); ctx.on(()=>A.close());
+    const tone=(pan,f0,f1,dur)=>{ const o=A.createOscillator(), g=A.createGain(), p=A.createStereoPanner(); o.frequency.setValueAtTime(f0,A.currentTime); if(f1) o.frequency.exponentialRampToValueAtTime(f1,A.currentTime+dur); g.gain.setValueAtTime(0,A.currentTime); g.gain.linearRampToValueAtTime(.35,A.currentTime+.05); g.gain.setValueAtTime(.35,A.currentTime+dur-.1); g.gain.linearRampToValueAtTime(0,A.currentTime+dur); p.pan.value=pan; o.connect(g).connect(p).connect(A.destination); o.start(); o.stop(A.currentTime+dur); };
+    $('#sL').onclick=()=>tone(-1,660,0,1); $('#sR').onclick=()=>tone(1,660,0,1); $('#sB').onclick=()=>tone(0,440,0,1); $('#sS').onclick=()=>tone(0,80,12000,4);
+    askOk(ctx,'Ambele difuzoare merg');
+}},
+{ id:'mic', ic:'🎙', name:'Microfon', desc:'Nivelul sunetului în timp real', async run(ctx){
+    body('<p class="center">Vorbește sau bate din palme. Bara trebuie să se miște.</p><div class="meter"><i id="lv"></i></div><p class="center mut" id="micName"></p>');
+    try { const s = await navigator.mediaDevices.getUserMedia({audio:true}); ctx.on(()=>s.getTracks().forEach(t=>t.stop()));
+      $('#micName').textContent = s.getAudioTracks()[0]?.label || '';
+      const A=new AudioContext(); ctx.on(()=>A.close()); const an=A.createAnalyser(); an.fftSize=1024; A.createMediaStreamSource(s).connect(an); const d=new Uint8Array(an.fftSize); let mx=0, stop=false; ctx.on(()=>stop=true);
+      const loop=()=>{ if(stop) return; an.getByteTimeDomainData(d); let p=0; for(const v of d) p=Math.max(p,Math.abs(v-128)); mx=Math.max(mx,p); $('#lv').style.width=Math.min(100,p/1.28)+'%'; requestAnimationFrame(loop); }; loop();
+      askOk(ctx,'Microfonul merge');
+    } catch(e){ body('<p class="center">Nu am acces la microfon: '+esc(e.message)+'.<br>Permite accesul din bara de adrese și reîncearcă.</p>'); foot([['Reîncearcă','',()=>ctx.retry()],['✗ Nu merge','nob',()=>ctx.done('fail','fără acces')]]); }
+}},
+{ id:'cam', ic:'📷', name:'Cameră web', desc:'Imagine și rezoluție reală', async run(ctx){
+    body('<video id="vid" autoplay playsinline muted></video><p class="center" id="camInfo"></p>');
+    try { const s = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}}); ctx.on(()=>s.getTracks().forEach(t=>t.stop()));
+      $('#vid').srcObject=s; const st=s.getVideoTracks()[0].getSettings(); const r=(st.width||'?')+'×'+(st.height||'?'); $('#camInfo').textContent=(s.getVideoTracks()[0].label||'Cameră')+' · '+r+(st.frameRate?' · '+Math.round(st.frameRate)+' fps':''); ctx.data({cam:r});
+      foot([['✓ Imagine clară','okb',()=>ctx.done('pass',r)],['✗ Neclară / pete','nob',()=>ctx.done('fail',r)]]);
+    } catch(e){ body('<p class="center">Nu am acces la cameră: '+esc(e.message)+'.<br>Verifică dacă are capac fizic sau tastă de oprire (F-uri la laptopuri).</p>'); foot([['Reîncearcă','',()=>ctx.retry()],['✗ Nu merge','nob',()=>ctx.done('fail','fără acces')]]); }
+}},
+{ id:'cpu', ic:'🚀', name:'Performanță procesor', desc:'Test de calcul pe toate nucleele (~8 s)', async run(ctx){
+    const n = Math.min(navigator.hardwareConcurrency||4, 32);
+    body('<div class="huge" id="cpuS">…</div><p class="center mut" id="cpuT">Rulez pe '+n+' fire. Ventilatorul poate porni, e normal.</p>');
+    const src = `onmessage=()=>{let c=0,t=performance.now();while(performance.now()-t<4000){let x=0;for(let i=0;i<2e5;i++){x+=Math.sqrt(i)*Math.sin(i);}c++;}postMessage(c);}`;
+    const url = URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+    const run = k => Promise.all(Array.from({length:k},()=>new Promise(r=>{ const w=new Worker(url); ctx.on(()=>w.terminate()); w.onmessage=e=>{r(e.data);w.terminate();}; w.postMessage(1); })));
+    const one = (await run(1))[0]; $('#cpuT').textContent='Un nucleu: '+one+' · acum toate…';
+    const multi = (await run(n)).reduce((a,b)=>a+b,0);
+    $('#cpuS').textContent = 'Scor '+multi; $('#cpuT').textContent='Un nucleu: '+one+' · toate nucleele: '+multi+' · '+n+' fire';
+    ctx.data({single:one, multi}); foot([['Gata','okb',()=>ctx.done('pass','1 nucleu '+one+' · multi '+multi)]]);
+}},
+{ id:'net', ic:'📶', name:'Internet / Wi-Fi', desc:'Viteză de descărcare', async run(ctx){
+    body('<div class="huge" id="sp">…</div><p class="center mut">Descarc 25 MB de test…</p>');
+    try { const t=performance.now(); const r=await fetch('https://speed.cloudflare.com/__down?bytes=25000000',{cache:'no-store'}); const b=await r.arrayBuffer(); const s=(b.byteLength*8/((performance.now()-t)/1000)/1e6).toFixed(1);
+      $('#sp').textContent=s+' Mbps'; const c=navigator.connection; ctx.data({mbps:s}); setTimeout(()=>ctx.done(+s>5?'pass':'fail', s+' Mbps'+(c&&c.effectiveType?' · '+c.effectiveType:'')),900);
+    } catch(e){ $('#sp').textContent='—'; foot([['Reîncearcă','',()=>ctx.retry()],['✗ Fără internet','nob',()=>ctx.done('fail','eroare')]]); }
+}},
+{ id:'battery', ic:'🔋', name:'Baterie și încărcare', desc:'Nivel, încărcare (Chrome / Edge)', async run(ctx){
+    if (!navigator.getBattery) { body('<p class="center">Browserul acesta nu arată bateria (Safari / Firefox). Pe Mac: meniul  → Despre acest Mac → Raport de sistem → Alimentare: „Număr cicluri” și „Stare”. Pe Windows: în terminal, <code>powercfg /batteryreport</code>.</p>'); askOk(ctx,'Bateria e OK'); return; }
+    const b = await navigator.getBattery(); const upd=()=>{ body(`<div class="huge">${Math.round(b.level*100)}%</div><p class="center">${b.charging?'🔌 Se încarcă':'🔋 Pe baterie'}${b.chargingTime&&b.chargingTime!==Infinity&&b.charging?' · plin în '+Math.round(b.chargingTime/60)+' min':''}${!b.charging&&b.dischargingTime!==Infinity?' · mai ține ~'+Math.round(b.dischargingTime/60)+' min':''}</p><p class="center mut">Scoate și pune încărcătorul: starea trebuie să se schimbe în 1–2 secunde.<br>Pentru uzura bateriei: ${isMac?'meniul  → Despre acest Mac → Raport de sistem → Alimentare':'în terminal, <code>powercfg /batteryreport</code>'}.</p>`); };
+    b.onchargingchange=b.onlevelchange=upd; ctx.on(()=>{b.onchargingchange=b.onlevelchange=null;}); upd();
+    askOk(ctx,'Încarcă normal');
+}},
+{ id:'ports', ic:'🔌', name:'Porturi și verificări manuale', desc:'USB, căști, HDMI, Wi-Fi, iluminare', run(ctx){
+    const items=['Porturi USB (stick sau mouse în fiecare)','Mufa de căști','HDMI / USB-C pe monitor extern','Lumina de fundal a tastaturii','Balamale, carcasă, ecran fără fisuri','Ventilator fără zgomot ciudat'];
+    const st={}; body('<div style="display:grid;gap:8px">'+items.map((t,i)=>`<div class="row" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><span style="flex:1">${t}</span><button data-i="${i}" data-v="ok">✓</button><button data-i="${i}" data-v="no">✗</button><button data-i="${i}" data-v="na">n/a</button></div>`).join('')+'</div>');
+    $('#stBody').onclick=e=>{ const b=e.target.closest('button[data-i]'); if(!b) return; st[b.dataset.i]=b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x=>{x.className=''; if(x===b) x.className=b.dataset.v==='ok'?'okb':b.dataset.v==='no'?'nob':'';}); };
+    foot([['Gata','pri',()=>{ const bad=items.filter((t,i)=>st[i]==='no'); ctx.done(bad.length?'fail':'pass', bad.length?'probleme: '+bad.join('; '):Object.keys(st).length+' verificate'); }]]);
+}},
+];
+
+async function runTest(t){
+  return new Promise(res=>{
+    const cleanups=[]; let finished=false;
+    const ctx = {
+      on: fn => cleanups.push(fn),
+      data: d => { state.data = state.data||{}; state.data[t.id]=Object.assign(state.data[t.id]||{}, d); },
+      done: (r, note) => { if(finished) return; finished=true; cleanups.forEach(f=>{try{f()}catch(e){}}); state.results[t.id]={r, note:note||''}; save(); $('#stage').classList.remove('on'); $('#full').style.display='none'; exitFull(); render(); res(r); },
+      retry: () => { cleanups.splice(0).forEach(f=>{try{f()}catch(e){}}); stage(t.name); t.run(ctx); }
+    };
+    cur = ctx; stage(t.name);
+    $('#stSkip').onclick = () => ctx.done('skip');
+    $('#stStop').onclick = () => { finished=true; cleanups.forEach(f=>{try{f()}catch(e){}}); $('#stage').classList.remove('on'); $('#full').style.display='none'; exitFull(); res('stop'); };
+    try { t.run(ctx); } catch(e){ body('<p class="center">Eroare: '+esc(e.message)+'</p>'); foot([['Sari','',()=>ctx.done('skip')]]); }
+  });
+}
+function render(){
+  const R=state.results, n=TESTS.filter(t=>R[t.id]).length;
+  $('#progTxt').textContent = n+'/'+TESTS.length; $('#progBar').style.width = (n/TESTS.length*100)+'%';
+  const lab={pass:['pass','OK'],fail:['fail','Problemă'],skip:['skip','Sărit']};
+  $('#tests').innerHTML = TESTS.map(t=>{ const r=R[t.id]; const p=r?lab[r.r]:null; return `<div class="t" data-id="${t.id}"><div class="ic">${t.ic}</div><div class="nm"><div>${t.name}</div><small>${esc(r&&r.note?r.note:t.desc)}</small></div><span class="pill ${p?p[0]:''}">${p?p[1]:'Netestat'}</span></div>`; }).join('');
+  const c={pass:0,fail:0,skip:0}; Object.values(R).forEach(x=>c[x.r]=(c[x.r]||0)+1);
+  $('#score').innerHTML = `<div><b style="color:var(--pass-fg)">${c.pass}</b>OK</div><div><b style="color:var(--fail-fg)">${c.fail}</b>Probleme</div><div><b>${c.skip}</b>Sărite</div><div><b>${TESTS.length-n}</b>Netestate</div>`;
+}
+$('#tests').onclick = e => { const el=e.target.closest('.t'); if(el) runTest(TESTS.find(t=>t.id===el.dataset.id)); };
+$('#runAll').onclick = async () => { for (const t of TESTS) { if (state.results[t.id]) continue; const r = await runTest(t); if (r==='stop') return; await sleep(200); } toast('Testare completă'); $('#reportCard').scrollIntoView({behavior:'smooth'}); };
+$('#notes').value = state.notes||''; $('#notes').oninput = e => { state.notes=e.target.value; save(); };
+$('#btnReset').onclick = () => { if (!confirm('Ștergi toate rezultatele?')) return; state={results:{}}; save(); $('#notes').value=''; render(); info(); };
+function reportText(){
+  const L=['RAPORT TEST CALCULATOR · Team Mobile'+(ticket?' · Fișa #'+ticket:''), new Date().toLocaleString('ro-RO'), ''];
+  Object.entries(state.sys||{}).forEach(([k,v])=>L.push(k+': '+v)); L.push('');
+  TESTS.forEach(t=>{ const r=state.results[t.id]; L.push((r?{pass:'✓',fail:'✗',skip:'–'}[r.r]:'·')+' '+t.name+(r&&r.note?' — '+r.note:'')); });
+  if (state.notes) L.push('', 'Observații: '+state.notes); return L.join('\n');
+}
+$('#btnCopy').onclick = () => navigator.clipboard.writeText(reportText()).then(()=>toast('Raport copiat'));
+$('#btnPrint').onclick = () => {
+  $('#printArea').innerHTML = '<h2>Raport test calculator · Team Mobile'+(ticket?' · Fișa #'+esc(ticket):'')+'</h2><p>'+new Date().toLocaleString('ro-RO')+'</p><table>'+Object.entries(state.sys||{}).map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join('')+'</table><table><tr><th>Test</th><th>Rezultat</th><th>Detalii</th></tr>'+TESTS.map(t=>{const r=state.results[t.id];return '<tr><td>'+t.name+'</td><td>'+(r?{pass:'OK',fail:'Problemă',skip:'Sărit'}[r.r]:'Netestat')+'</td><td>'+esc(r&&r.note||'')+'</td></tr>';}).join('')+'</table>'+(state.notes?'<p><b>Observații:</b> '+esc(state.notes)+'</p>':'');
+  setTimeout(()=>print(),100);
+};
+document.addEventListener('keydown', e => { if (e.key==='Escape' && !window._noEsc && $('#stage').classList.contains('on') && $('#stStop')) $('#stStop').click(); });
+if (location.search) { const u=new URLSearchParams(location.search); u.set('pc','1'); $('#phoneLink').href='./?'+u.toString(); }
+render(); info();
+</script>
+</body>
+</html>

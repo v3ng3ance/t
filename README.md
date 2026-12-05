@@ -1,7 +1,7 @@
 # Test telefon · Team Mobile
 
 Diagnoză completă a telefonului direct din browser + verificare IMEI.
-Link: **https://v3ng3ance.github.io/t/** · opțional `?id=NR_FISA` · `?tech` cere PIN-ul de tehnician.
+Link: **https://v3ng3ance.github.io/t/** (telefon) · **https://v3ng3ance.github.io/t/pc.html** (laptop / PC, Windows și Mac) · opțional `?id=NR_FISA` · `?tech` cere PIN-ul de tehnician.
 
 ## Ce testează (23 de teste)
 - **Ecran & touch:** pixeli/uniformitate (inclusiv mura OLED), rată refresh măsurată (60/90/120 Hz), touch cu frecvență de eșantionare și S Pen, multi-touch
