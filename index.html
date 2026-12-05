@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5fb" id="thColor">
+<script>try{if(localStorage.getItem('tt-theme')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('thColor').content='#0f1020';}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Test telefon · Team Mobile</title>
@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--line:#e3e4ef;--txt:#1d1f2b;--mut:#6b6f80;--acc:#413cb8;--bad:#d93025;--warn:#b7791f;--blue:#413cb8;--btn:#eef0f7;--inset:#f8f9fc;--field:#fff;--pass-bg:#e3f6e8;--pass-fg:#1b7a35;--fail-bg:#fde8e7;--fail-fg:#c62828;--warn-bg:#fff4dc;--warn-fg:#946200;--info-bg:#ecebfb;--info-fg:#413cb8;--info-line:#cfccf2;--dng-bg:#fdecec;--dng-line:#f3c2c0;--dng-fg:#b3261e;--grid-line:#d9dbe7;--float-bg:rgba(255,255,255,.96);--shadow:0 2px 12px rgba(30,30,90,.06)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1020;--card:#181a2e;--line:#2b2e48;--txt:#e9eaf5;--mut:#9a9db5;--acc:#5b57e0;--bad:#f85149;--warn:#d29922;--blue:#7d79ff;--btn:#24264a;--inset:#14162a;--field:#0f1020;--pass-bg:#12361d;--pass-fg:#56d364;--fail-bg:#4a1a1c;--fail-fg:#ff8b84;--warn-bg:#3a2d0f;--warn-fg:#e3b341;--info-bg:#25235a;--info-fg:#c3c1ff;--info-line:#3d3a8a;--dng-bg:#3d1d20;--dng-line:#6e2a2d;--dng-fg:#ffb3ae;--grid-line:#24264a;--float-bg:rgba(15,16,32,.94);--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1020;--card:#181a2e;--line:#2b2e48;--txt:#e9eaf5;--mut:#9a9db5;--acc:#5b57e0;--bad:#f85149;--warn:#d29922;--blue:#7d79ff;--btn:#24264a;--inset:#14162a;--field:#0f1020;--pass-bg:#12361d;--pass-fg:#56d364;--fail-bg:#4a1a1c;--fail-fg:#ff8b84;--warn-bg:#3a2d0f;--warn-fg:#e3b341;--info-bg:#25235a;--info-fg:#c3c1ff;--info-line:#3d3a8a;--dng-bg:#3d1d20;--dng-line:#6e2a2d;--dng-fg:#ffb3ae;--grid-line:#24264a;--float-bg:rgba(15,16,32,.94);--shadow:none}
+.thb{margin-left:6px;width:34px;height:34px;padding:0;border-radius:50%;font-size:16px;background:var(--btn);border:1px solid var(--line)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -117,6 +118,8 @@ canvas.chart{width:100%;height:150px;background:var(--field);border:1px solid va
     <div class="logo" title="Atinge de 5 ori pentru modul tehnician">TM</div>
     <div><h1>Test telefon</h1><small id="sub">Diagnoză completă din browser</small></div>
     <span class="mode" id="modeTag">CLIENT</span>
+    <button class="thb" id="thBtn" type="button" title="Temă deschisă / închisă" aria-label="Schimbă tema" onclick="(function(b){var d=document.documentElement,k=d.dataset.theme==='dark'?'light':'dark';if(k==='dark')d.dataset.theme='dark';else delete d.dataset.theme;try{localStorage.setItem('tt-theme',k)}catch(e){}document.getElementById('thColor').content=k==='dark'?'#0f1020':'#f4f5fb';b.textContent=k==='dark'?'☀️':'🌙';})(this)">🌙</button>
+    <script>try{if(document.documentElement.dataset.theme==='dark')document.getElementById('thBtn').textContent='☀️'}catch(e){}</script>
   </header>
 
   <div class="card" id="deskCard" style="display:none">
