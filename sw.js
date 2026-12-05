@@ -1,5 +1,5 @@
 // Service worker: aplicația merge și offline după prima deschidere.
-const V = 'pt-v3';
+const V = 'pt-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(()=>{}))))); self.skipWaiting(); });
