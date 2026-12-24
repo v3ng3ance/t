@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><title>Grădina lui mami</title>
-<meta name="claude:search" content="Un cadou interactiv de ziua de naștere: o grădină ninsă de Crăciun, cu un brad cu 12 globuri. Fiecare glob deschide o poză și un mesaj și face să înflorească o floare; la final vin tortul și o scrisoare. Are și un joc de perechi cu poze. Interactive birthday card, memory game.">
+<meta name="claude:search" content="Un cadou interactiv de ziua de naștere: o grădină ninsă de Crăciun, cu un brad cu 12 globuri. Un ecran de început și o săgeată arată pașii. Fiecare glob deschide o poză și un mesaj și face să înflorească o floare; la final vin tortul și o scrisoare. Are și un joc de perechi cu poze. Interactive birthday card, memory game.">
 <meta name="robots" content="noindex">
 <meta name="description" content="Un cadou pentru tine. Atinge globurile din brad.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://v3ng3ance.github.io/t/mami/">
@@ -74,6 +74,7 @@ header p{font-size:17px;margin:3px 0 8px}
 <path d="M62 26C40 40 0 38-16 32" fill="none" stroke="#d9a866" stroke-width="14" stroke-linecap="round"/>
 <path d="M-70 6L-68-20-52-9H-38L-23-20-20 6C-18 26-32 34-45 34S-72 26-70 6Z" fill="#f7dfb8"/><path d="M-60 11q5 5 10 0M-40 11q5 5 10 0M-48 19l3 3 3-3" fill="none" stroke="#7a5230" stroke-width="2.6" stroke-linecap="round"/></g>
 <g id="flowers"></g>
+<g id="arrow" style="display:none"><circle class="halo" r="34" fill="none" stroke="#ffd166" stroke-width="6"/><g class="hop"><path d="M0-42L-27-74H-12V-116H12V-74H27Z" fill="#ffd166" stroke="#7a1238" stroke-width="5" stroke-linejoin="round"/></g></g>
 </svg>
 <canvas id="sky"></canvas>
 <header><h1>Grădina lui mami</h1><p id="hint" aria-live="polite">Atinge un glob din brad</p>
@@ -88,6 +89,29 @@ dialog[open]{animation:pop .4s cubic-bezier(.3,1.4,.5,1)}
 #photo img{display:block;max-width:100%;width:100%;height:auto;max-height:56dvh;object-fit:contain;border-radius:4px}
 #photo h2{font-size:28px;margin:14px 0 4px}#photo p{margin:0 auto 14px;max-width:24em}
 </style>
+<style>
+#start{width:min(92vw,460px);padding:24px 20px;text-align:center}
+#start h2{font-size:32px;color:var(--red)}
+#start ol{list-style:none;margin:18px 0 22px;padding:0;text-align:left;display:grid;gap:14px}
+#start li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;font-size:19px;line-height:1.35}
+#start li svg{width:64px;height:64px;border-radius:50%;background:#2d2f73}
+#start b{display:block;color:var(--red)}
+#start button{width:100%;font-size:20px;min-height:56px;border-radius:28px}
+.pulse{animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.05);box-shadow:0 0 0 7px #ffd16699}}
+#hint{font-weight:800;color:var(--gold)}
+#arrow,.carrow{pointer-events:none}
+#arrow{transition:transform .7s ease}
+.hop{animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-13px)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 1.4s ease-out infinite}
+@keyframes halo{from{transform:scale(.85);opacity:1}to{transform:scale(1.5);opacity:0}}
+</style>
+<dialog id="start" aria-labelledby="st"><h2 id="st">Bună, mami!</h2><p>Ți-am pregătit o grădină. Uite cum se face:</p>
+<ol><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 10h10v7H27z" fill="#ffd166"/><circle cx="32" cy="34" r="18" fill="#e63964" stroke="#ffe9a8" stroke-width="2"/><ellipse cx="26" cy="27" rx="6" ry="4" fill="#fff" opacity=".65"/></svg><span><b>Pasul 1</b>Atinge globul arătat de săgeată.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 12h34v42H15z" fill="#fff8ec"/><path d="M19 16h26v22H19z" fill="#58b7e8"/><path d="M19 38l9-12 8 8 5-5 4 5v4z" fill="#2f8f57"/><path d="M22 47h20" stroke="#c9184a" stroke-width="4" stroke-linecap="round"/></svg><span><b>Pasul 2</b>Uită-te la poză, citește și apasă „Înapoi la brad”.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 36h38v15H13z" fill="#ff9fc0"/><path d="M13 36h38v5q-5 7-10 0-4 6-9 0-5 7-10 0-4 6-9 0z" fill="#fff8ec"/><path d="M29 22h6v14h-6z" fill="#58b7e8"/><path d="M32 8q8 8 0 13-8-5 0-13z" fill="#ffd166"/></svg><span><b>Pasul 3</b>După toate cele 12 globuri te așteaptă o surpriză.</span></li></ol>
+<button id="go" class="pulse">Începem</button></dialog>
 <dialog id="photo" aria-labelledby="pt"><img id="pi" alt=""><h2 id="pt"></h2><p id="pm"></p><button id="pc">Înapoi la brad</button></dialog>
 
 <style>
@@ -100,8 +124,8 @@ dialog[open]{animation:pop .4s cubic-bezier(.3,1.4,.5,1)}
 #letter p+p{margin-top:.8em}#letter p:last-child{font:400 27px/1.2 "Yeseva One",Georgia,serif;color:var(--red)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 </style>
-<dialog id="cake" aria-labelledby="ct"><h2 id="ct">La mulți ani, mami!</h2><p id="cp" aria-live="polite">Pune-ți o dorință și atinge fiecare lumânare.</p>
-<svg viewBox="0 0 400 300" id="cakeSvg" role="group" aria-label="Tort cu cinci lumânări"></svg>
+<dialog id="cake" aria-labelledby="ct"><h2 id="ct">La mulți ani, mami!</h2><p id="cp" aria-live="polite">Pune-ți o dorință, apoi atinge lumânările pe rând.</p>
+<svg viewBox="0 -32 400 332" id="cakeSvg" role="group" aria-label="Tort cu cinci lumânări"></svg>
 <div id="letter" hidden></div><div class="row"><button id="cg">Înapoi în grădină</button><button class="soft" id="cpairs" hidden>Joc de perechi</button></div></dialog>
 
 <style>
@@ -179,13 +203,16 @@ const purr=()=>{if(!on||!master)return;const t=ac.currentTime,o=ac.createOscilla
 
 /* globuri: deschidere */
 const act=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();fn(e)}})};
-let cur=-1,fresh=false;
-const hint=()=>{const n=open.size;$('hint').textContent=n==0?'Atinge un glob din brad':n<12?(n==1?'O floare a înflorit':`${n} flori au înflorit`)+`, mai ${12-n==1?'e un glob':`sunt ${12-n} globuri`}`:'Toată grădina a înflorit de ziua ta';$('toCake').hidden=n<12};
-document.querySelectorAll('.ball').forEach(b=>act(b,()=>{first();cur=+b.dataset.i;fresh=fresh||!open.has(cur);open.add(cur);save();const a=AMINTIRI[cur];$('pi').src=IMG[a[0]];$('pi').alt=a[1];$('pt').textContent=a[1];$('pm').textContent=a[2];$('photo').showModal();$('photo').scrollTop=0;chime()}));
+let pt,cur=-1,fresh=false;
+const hint=()=>{const n=open.size,next=AMINTIRI.findIndex((_,i)=>!open.has(i));
+$('hint').textContent=n==0?'Atinge globul arătat de săgeată':n<12?`${n==1?'A înflorit o floare':`Au înflorit ${n} flori`}! Acum globul ${n+1} din 12`:'Gata! Atinge ce poză vrei, sau pisicile';
+$('arrow').style.display=n<12?'':'none';if(n<12)$('arrow').style.transform=`translate(${P[next][0]}px,${P[next][1]}px)`;$('toCake').hidden=n<12};
+document.querySelectorAll('.ball').forEach(b=>act(b,()=>{first();cur=+b.dataset.i;fresh=fresh||!open.has(cur);open.add(cur);save();const a=AMINTIRI[cur];$('pi').src=IMG[a[0]];$('pi').alt=a[1];$('pt').textContent=a[1];$('pm').textContent=a[2];$('pc').classList.remove('pulse');clearTimeout(pt);pt=setTimeout(()=>$('pc').classList.add('pulse'),2500);$('photo').showModal();$('photo').scrollTop=0;chime()}));
 $('pc').onclick=()=>$('photo').close();
 $('photo').addEventListener('close',()=>{open.forEach(i=>{reveal(i);document.querySelector(`[data-f="${i}"]`).classList.add('on')});hint();if(fresh&&open.size==12)setTimeout(cake,2200);fresh=false});
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target==d&&d.id=='photo')d.close()});
 open.forEach(i=>{reveal(i);document.querySelector(`[data-f="${i}"]`).classList.add('on')});hint();
+if(!open.size)$('start').showModal();$('go').onclick=()=>{first();$('start').close()};
 
 /* pisici */
 const hearts=el=>{const r=el.getBoundingClientRect();for(let i=0;i<5;i++){const h=document.createElementNS(NS,'svg');h.setAttribute('viewBox','0 0 24 24');h.setAttribute('class','heart');h.innerHTML='<path d="M12 21C4 15 1 11 1 7a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 14z"/>';h.style.cssText=`left:${r.left+r.width*(.2+i*.14)}px;top:${r.top}px;--x:${(i-2)*16}px;animation-delay:${i*.12}s`;document.body.append(h);setTimeout(()=>h.remove(),calm?700:2200)}};
@@ -194,11 +221,12 @@ for(const c of['cat1','cat2'])act($(c),()=>{first();hearts($(c));purr()});
 /* tort */
 $('cakeSvg').innerHTML='<ellipse cx="200" cy="278" rx="186" ry="16" fill="#3c0f2e"/><ellipse cx="200" cy="268" rx="180" ry="15" fill="#f3e3ff"/><path d="M50 180h300v80q-150 24-300 0z" fill="#ff9fc0"/><path d="M290 180h60v80q-28 6-60 9z" fill="#e8799f"/><path d="M50 180h300v20q-19 30-38 0-19 26-37 0-19 30-38 0-19 26-37 0-19 30-38 0-19 26-37 0-19 30-38 0-19 26-37 0z" fill="#fff8ec"/><path d="M98 112h204v68H98z" fill="#ffd9e6"/><path d="M262 112h40v68h-40z" fill="#f3b3c9"/><path d="M98 112h204v14q-17 24-34 0-17 20-34 0-17 24-34 0-17 20-34 0-17 24-34 0-17 20-34 0z" fill="#fff8ec"/>'+
 [74,137,200,263,326].map((x,i)=>`<g transform="translate(${x} 236) scale(.62)">${KIND[i%2?1:0](...FC[(i*2+i%2)%6])}</g>`).join('')+
-[120,160,200,240,280].map((x,i)=>`<g class="cand" role="button" tabindex="0" aria-label="Stinge lumânarea ${i+1}"><rect class="hit" x="${x-19}" y="22" width="38" height="92" rx="8" fill="transparent"/><path d="M${x-5} 66h10v48h-10z" fill="${C[i]}"/><path d="M${x} 66v-7" stroke="#fff" stroke-width="2"/><g class="flame"><path d="M${x} 28q14 18 0 32-14-14 0-32z" fill="#ffb627"/><path d="M${x} 41q7 9 0 17-7-8 0-17z" fill="#fff3cf"/></g></g>`).join('');
+[120,160,200,240,280].map((x,i)=>`<g class="cand" role="button" tabindex="0" aria-label="Stinge lumânarea ${i+1}"><rect class="hit" x="${x-19}" y="22" width="38" height="92" rx="8" fill="transparent"/><path d="M${x-5} 66h10v48h-10z" fill="${C[i]}"/><path d="M${x} 66v-7" stroke="#fff" stroke-width="2"/><g class="flame"><path d="M${x} 28q14 18 0 32-14-14 0-32z" fill="#ffb627"/><path d="M${x} 41q7 9 0 17-7-8 0-17z" fill="#fff3cf"/></g></g>`).join('')+'<g class="carrow" id="carrow"><g class="hop"><path d="M0 24L-13 8H-6V-14H6V8H13Z" fill="#ffd166" stroke="#7a1238" stroke-width="2.5" stroke-linejoin="round"/></g></g>';
 $('letter').replaceChildren(...SCRISOARE.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
 const cs=[...document.querySelectorAll('.cand')];
-function cake(){if(document.querySelector('dialog[open]'))return;cs.forEach(c=>c.classList.remove('out'));$('letter').hidden=$('cpairs').hidden=true;$('cg').hidden=true;$('cp').textContent='Pune-ți o dorință și atinge fiecare lumânare.';$('cake').showModal();$('cake').scrollTop=0;if(on)play(MULTI,.5,loop)}
-cs.forEach(c=>act(c,()=>{if(c.classList.contains('out'))return;c.classList.add('out');chime();const n=cs.filter(c=>!c.classList.contains('out')).length;if(n)$('cp').textContent=n==1?'Încă una!':`Încă ${n}`;else{$('cp').textContent='Să ți se împlinească!';$('letter').hidden=$('cpairs').hidden=$('cg').hidden=false;party=true;setTimeout(()=>$('letter').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),900)}}));
+const point=()=>{const k=cs.findIndex(c=>!c.classList.contains('out'));$('carrow').style.display=k<0?'none':'';if(k>=0)$('carrow').setAttribute('transform',`translate(${120+k*40} 0)`)};
+function cake(){if(document.querySelector('dialog[open]'))return;cs.forEach(c=>c.classList.remove('out'));$('letter').hidden=$('cpairs').hidden=true;$('cg').hidden=true;point();$('cp').textContent='Pune-ți o dorință, apoi atinge lumânările pe rând.';$('cake').showModal();$('cake').scrollTop=0;if(on)play(MULTI,.5,loop)}
+cs.forEach(c=>act(c,()=>{if(c.classList.contains('out'))return;c.classList.add('out');point();chime();const n=cs.filter(c=>!c.classList.contains('out')).length;if(n)$('cp').textContent=n==1?'Încă una!':`Încă ${n}`;else{$('cp').textContent='Să ți se împlinească!';$('letter').hidden=$('cpairs').hidden=$('cg').hidden=false;party=true;setTimeout(()=>$('letter').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),900)}}));
 $('toCake').onclick=()=>{first();cake()};$('cg').onclick=()=>$('cake').close();$('cpairs').onclick=()=>{$('cake').close();pairs()};
 
 /* perechi */
